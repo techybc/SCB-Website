@@ -42,7 +42,7 @@ The JSON and markdown files map directly onto a headless CMS (Decap, Sanity, etc
 Photos live in `public/img/` as WebP at two widths. They were built from the club's Drive folder with:
 
 ```bash
-python3 scripts/process-images.py <drive-folder> <crest.png>
+python3 scripts/process-images.py <drive-folder> assets/crest-master.png
 ```
 
 To add a photo, add a line to `PHOTOS` in the script and re-run it. The script also builds the favicons and the Open Graph share image (`public/og.jpg`).
