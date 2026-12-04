@@ -1,0 +1,10 @@
+---
+// Image placeholder: marks where a photo/AI image will go. `label` says what the image should show.
+interface Props { label: string; class?: string }
+const { label, class: cls = '' } = Astro.props;
+---
+<div class:list={['ph', 'slot-img', cls]} role="img" aria-label={`Image placeholder: ${label}`}>
+  <svg viewBox="0 0 400 720" preserveAspectRatio="none" aria-hidden="true"><use href="#tiger" /></svg>
+  <img src="/img/crest-160.webp" alt="" loading="lazy" />
+  <small>Image: {label}</small>
+</div>

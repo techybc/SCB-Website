@@ -4,8 +4,7 @@ import Stripes from '../components/Stripes.astro';
 import NextMatch from '../components/NextMatch.astro';
 import Story from '../components/Story.astro';
 import Timeline from '../components/Timeline.astro';
-import Gallery from '../components/Gallery.astro';
-import Pic from '../components/Pic.astro';
+import Ph from '../components/Ph.astro';
 import { getCollection } from 'astro:content';
 import { sortNews } from '../lib/news';
 import sp from '../data/sponsors.json';
@@ -13,6 +12,7 @@ import sp from '../data/sponsors.json';
 const news = sortNews(await getCollection('news')).slice(0, 4);
 const [lead, ...side] = news;
 const sponsorTiers = sp.tiers.filter(t => t.size !== 'small');
+type Slot = { name?: string; short?: string; logo?: string };
 ---
 <Base description="Sporting Club Bengaluru (SCB) is Bengaluru's professional football club. I-League 2 champions 2023–24. News, fixtures, squad, player trials and partnerships. #WeAreSCB">
   <section class="hero">
@@ -46,13 +46,8 @@ const sponsorTiers = sp.tiers.filter(t => t.size !== 'small');
     <Timeline />
   </div></section>
 
-  <section class="band"><div class="wrap">
-    <div class="head-row"><h2>On the pitch</h2><a class="more" href="/squad">Meet the squad</a></div>
-    <Gallery limit={6} />
-  </div></section>
-
   <section class="cta">
-    <Pic img="walkout" alt="SCB players walk out onto the pitch together" sizes="(max-width: 820px) 100vw, 50vw" />
+    <Ph label="young players at an SCB trial" />
     <div class="txt">
       <p class="k">Trials and registrations</p>
       <h2>Be part of SCB</h2>
@@ -64,7 +59,9 @@ const sponsorTiers = sp.tiers.filter(t => t.size !== 'small');
   <section class="band soft"><div class="wrap">
     <div class="head-row"><h2>Our partners</h2><a class="more" href="/sponsors">All partners</a></div>
     <p class="intro">The businesses that back Sporting Club Bengaluru on and off the pitch.</p>
-    <div class="strip">{sponsorTiers.map(t => <div class="logo">{t.name}</div>)}</div>
+    <div class="strip">{sponsorTiers.map(t => { const s = (t.slots[0] ?? {}) as Slot; return s.name
+      ? <a class="logo real" href="/sponsors">{s.logo ? <img src={s.logo} alt={s.name} /> : <span><b>{s.short ?? s.name}</b><small>{t.name}</small></span>}</a>
+      : <div class="logo">{t.name}</div>; })}</div>
     <div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn dark" href="/sponsors#partner-with-scb">Partner with SCB</a></div>
   </div></section>
 </Base>

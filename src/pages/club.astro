@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Timeline from '../components/Timeline.astro';
 import Vision from '../components/Vision.astro';
 import Gallery from '../components/Gallery.astro';
-import Pic from '../components/Pic.astro';
+import Ph from '../components/Ph.astro';
 import site from '../data/site.json';
 ---
 <Base title="The club" description="Sporting Club Bengaluru: a professional football club from Bengaluru, Karnataka. Our story, honours and vision.">
@@ -38,7 +38,7 @@ import site from '../data/site.json';
       <p>{site.training.address}</p>
       <a class="more" href={site.training.maps} target="_blank" rel="noopener">Open in Maps</a>
     </div>
-    <Pic img="warmup-strike" alt="An SCB player strikes the ball during a session" sizes="(max-width: 860px) 100vw, 50vw" class="tg" />
+    <Ph label="the first team training at HAL Sports Club" class="tg" />
   </div></section>
 
   <section class="band" id="gallery"><div class="wrap">

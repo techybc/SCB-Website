@@ -9,8 +9,9 @@ const news = defineCollection({
     category: z.string(),
     summary: z.string(),
     date: z.coerce.date().optional(),
-    image: z.string(),          // slug from public/img, e.g. "team-photo"
-    imageAlt: z.string(),
+    image: z.string().optional(),     // slug from public/img, e.g. "kit". Leave out to show a placeholder.
+    imageAlt: z.string().optional(),
+    imageNeeded: z.string().optional(), // what the placeholder image should show
     order: z.number().default(99), // lower = higher on the page (used when no date)
     sample: z.boolean().default(false),
   }),

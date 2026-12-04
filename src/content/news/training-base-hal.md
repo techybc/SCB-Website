@@ -2,8 +2,7 @@
 title: Inside our training base at HAL Sports Club
 category: Club
 summary: Where the first team prepares every week.
-image: coach-touchline
-imageAlt: The SCB coach gives instructions from the touchline
+imageNeeded: first-team training at HAL Sports Club
 order: 4
 sample: true
 ---

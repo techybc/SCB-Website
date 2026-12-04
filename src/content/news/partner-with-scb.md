@@ -3,7 +3,7 @@ title: Partner with SCB this season
 category: Partnerships
 summary: Jersey, stadium and digital branding packages are available.
 image: kit
-imageAlt: An SCB player in the club's gold and maroon match kit
+imageAlt: An SCB player in the match kit, with the A2Z Logistics sponsor logo on the front
 order: 2
 sample: true
 ---

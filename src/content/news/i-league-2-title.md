@@ -2,8 +2,7 @@
 title: "Looking back on our 2023–24 I-League 2 title"
 category: History
 summary: The season that took SCB into the I-League.
-image: huddle
-imageAlt: SCB players in a pre-match huddle
+imageNeeded: SCB celebrating the 2023–24 I-League 2 title
 order: 3
 sample: true
 ---

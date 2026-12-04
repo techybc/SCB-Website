@@ -1,20 +1,95 @@
 {
   "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Slots left empty show as placeholders.",
   "tiers": [
-    { "name": "Title sponsor", "size": "title", "slots": [ {} ] },
-    { "name": "Principal sponsor", "size": "major", "slots": [ {} ] },
-    { "name": "Official kit partner", "size": "major", "slots": [ {} ] },
-    { "name": "Medical partner", "size": "major", "slots": [ {} ] },
-    { "name": "Associate sponsors", "size": "small", "slots": [ {}, {}, {}, {} ] },
-    { "name": "Official suppliers", "size": "small", "slots": [ {}, {}, {}, {} ] },
-    { "name": "Commercial partners", "size": "small", "slots": [ {}, {}, {}, {} ] }
+    {
+      "name": "Title sponsor",
+      "size": "title",
+      "slots": [
+        {}
+      ]
+    },
+    {
+      "name": "Principal sponsor",
+      "size": "major",
+      "slots": [
+        {
+          "name": "A2Z Logistics India Pvt. Ltd.",
+          "short": "A2Z Logistics",
+          "description": "Front-of-shirt sponsor on the Sporting Club Bengaluru match kit.",
+          "logo": "",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "name": "Official kit partner",
+      "size": "major",
+      "slots": [
+        {}
+      ]
+    },
+    {
+      "name": "Medical partner",
+      "size": "major",
+      "slots": [
+        {}
+      ]
+    },
+    {
+      "name": "Associate sponsors",
+      "size": "small",
+      "slots": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "Official suppliers",
+      "size": "small",
+      "slots": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    },
+    {
+      "name": "Commercial partners",
+      "size": "small",
+      "slots": [
+        {},
+        {},
+        {},
+        {}
+      ]
+    }
   ],
   "opportunities": [
-    { "name": "Jersey branding", "text": "Front, back and sleeve placements on the match kit" },
-    { "name": "Training kit branding", "text": "Visible at every session and in club content" },
-    { "name": "Stadium branding", "text": "Boards and signage on match days" },
-    { "name": "Digital and social media", "text": "Posts, videos and website placements" },
-    { "name": "Match-day branding", "text": "Presenting partner for home fixtures" },
-    { "name": "Official club partnership", "text": "A named category partnership with SCB" }
+    {
+      "name": "Jersey branding",
+      "text": "Front, back and sleeve placements on the match kit"
+    },
+    {
+      "name": "Training kit branding",
+      "text": "Visible at every session and in club content"
+    },
+    {
+      "name": "Stadium branding",
+      "text": "Boards and signage on match days"
+    },
+    {
+      "name": "Digital and social media",
+      "text": "Posts, videos and website placements"
+    },
+    {
+      "name": "Match-day branding",
+      "text": "Presenting partner for home fixtures"
+    },
+    {
+      "name": "Official club partnership",
+      "text": "A named category partnership with SCB"
+    }
   ]
 }

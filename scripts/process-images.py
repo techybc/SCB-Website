@@ -15,28 +15,13 @@ OUT = os.path.join(ROOT, "public", "img")
 
 # slug -> source file (relative to photos dir)
 PHOTOS = {
-    "team-photo": "IMG_5576.JPG",
-    "celebration": "IMG_5561.JPG",
-    "handshakes": "IMG_5565.JPG",
-    "bench": "IMG_5541.JPG",
-    "walkout": "IMG_5495.JPG",
-    "warmup-strike": "IMG_5600.JPG",
-    "huddle": "IMG_5579.JPG",
-    "corner-kick": "IMG_5584.JPG",
-    "kit": "IMG_5516.JPG",
-    "tunnel": "IMG_5545.JPG",
-    "coach-touchline": "edited/gyjf (10 of 43).jpg",
+    "team-photo": "IMG_5576.JPG",        # home hero, squad page
+    "handshakes": "IMG_5565.JPG",        # fixtures page
+    "celebration": "IMG_5561.JPG",       # club page, gallery
+    "kit": "IMG_5516.JPG",               # sponsors page (A2Z on the shirt), partnership story
+    "keeper-dive": "IMG_5830.JPG",       # gallery
     "keeper-save": "edited/gyjf (28 of 43).jpg",
-    "focus-bw": "edited/gyjf (1 of 43).jpg",
-    "staff-bw": "edited/gyjf (24 of 43).jpg",
-    "strike-37": "edited/gyjf (37 of 43).jpg",
-    "strike-42": "edited/gyjf (42 of 43).jpg",
-    "strike-25": "edited/gyjf (25 of 43).jpg",
-    "dribble-21": "edited/gyjf (21 of 43).jpg",
-    "run-39": "edited/gyjf (39 of 43).jpg",
-    "pass-12": "edited/gyjf (12 of 43).jpg",
-    "shot-32": "edited/gyjf (32 of 43).jpg",
-    "duel-17": "edited/gyjf (17 of 43).jpg",
+    "coach-touchline": "edited/gyjf (10 of 43).jpg",
 }
 
 

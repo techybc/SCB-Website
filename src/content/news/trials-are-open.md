@@ -2,8 +2,7 @@
 title: "Trials are open: be part of SCB"
 category: Trials
 summary: Aspiring footballers can now register for player trials with Sporting Club Bengaluru.
-image: warmup-strike
-imageAlt: An SCB player strikes the ball during a warm-up
+imageNeeded: young footballers at an SCB trial
 order: 1
 sample: true
 ---
