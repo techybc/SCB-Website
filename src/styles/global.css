@@ -58,18 +58,19 @@ header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:
 @keyframes claw{from{transform:scaleX(0)}}
 
 /* home hero */
-.hero{position:relative;background:var(--gold);color:var(--maroon);overflow:hidden;padding:clamp(44px,6vw,84px) var(--pad) 0;text-align:center}
-.hero-in{position:relative;max-width:980px;margin:0 auto}
+.hero{position:relative;background:var(--gold);color:var(--maroon);overflow:hidden;padding:0 var(--pad);text-align:center}
+/* first screen: poster fills the viewport below the utility bar + header (~104px); the team photo starts below the fold */
+.hero-in{position:relative;max-width:980px;margin:0 auto;min-height:calc(100svh - 104px);display:flex;flex-direction:column;justify-content:center;padding:clamp(32px,5vh,64px) 0}
 .poster{display:flex;align-items:center;justify-content:center;gap:.12em;margin:0;font:900 clamp(64px,11vw,170px)/.86 var(--f);font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
 .poster span{white-space:nowrap}.poster img{height:1.55em;width:auto;filter:drop-shadow(0 14px 18px rgba(58,10,28,.35))}
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--deep);max-width:46ch;margin:28px auto 26px;font-weight:500}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hero .tag{margin:22px 0 0;font-weight:800;font-size:15px;color:var(--maroon)}
-.stage{position:relative;max-width:1240px;margin:clamp(36px,5vw,60px) auto 0;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -10px 40px -18px rgba(58,10,28,.5)}
-.stage img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 40%}
+.stage{position:relative;max-width:1240px;margin:0 auto;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -10px 40px -18px rgba(58,10,28,.5)}
+.stage img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
 .stage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 14px;text-align:left;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(31,7,16,.75))}
 @media(max-width:640px){.stripes{width:44px}.hero-in{padding:0 30px}.poster{flex-wrap:wrap;font-size:clamp(60px,19vw,104px);gap:0 .18em}.poster img{order:-1;flex:0 0 auto;height:clamp(170px,52vw,230px);margin:0 calc(50% - 60px) 14px}
-.stage{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0}.stage img{aspect-ratio:4/3}}
+.stage{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0}.stage img{aspect-ratio:16/9}}
 
 /* inner page head */
 .phead{position:relative;background:var(--gold);color:var(--maroon);overflow:hidden;padding:clamp(40px,6vw,76px) var(--pad)}
