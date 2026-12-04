@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactCards from '../components/ContactCards.astro';
+import site from '../data/site.json';
+---
+<Base title="Contact" description="Contact Sporting Club Bengaluru: club office in Koramangala, training ground at HAL Sports Club, email, phone and WhatsApp.">
+  <PageHead kicker="Contact" title="Contact the club" lead="Questions about trials, partnerships, media or anything else? Get in touch.">
+    <div class="ctas"><a class="btn dark" href={`mailto:${site.emails.operations}`}>Email the club</a><a class="btn line" href={site.whatsapp}>WhatsApp</a></div>
+  </PageHead>
+  <section class="band"><div class="wrap">
+    <ContactCards />
+    <div class="maps">
+      <figure><iframe src={site.office.embed} title="Map: club office, Koramangala" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>{site.office.label}, Koramangala</figcaption></figure>
+      <figure><iframe src={site.training.embed} title="Map: training ground, HAL Sports Club" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><figcaption>{site.training.label}, HAL Sports Club</figcaption></figure>
+    </div>
+  </div></section>
+</Base>

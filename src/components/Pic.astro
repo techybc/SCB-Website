@@ -1,0 +1,11 @@
+---
+import { srcset } from '../lib/img';
+interface Props { img: string; alt: string; sizes?: string; eager?: boolean; class?: string; pos?: string }
+const { img, alt, sizes = '(max-width: 820px) 100vw, 50vw', eager = false, class: cls = '', pos } = Astro.props;
+const s = srcset(img);
+---
+<div class:list={['pic', cls]}>
+  <img src={s.src} srcset={s.srcset} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
+    fetchpriority={eager ? 'high' : undefined} style={pos ? `object-position:${pos}` : undefined} />
+  <slot />
+</div>

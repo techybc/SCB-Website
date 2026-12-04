@@ -1,0 +1,27 @@
+{
+  "name": "Sporting Club Bengaluru",
+  "short": "SCB",
+  "tagline": "We Are SCB",
+  "hashtag": "#WeAreSCB",
+  "url": "https://scblr.com",
+  "kannadaLine": "ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಕ್ಲಬ್",
+  "emails": { "operations": "operations@scblr.com", "management": "sanjiv@scblr.com", "sponsorship": "sanjiv@scblr.com" },
+  "contactPerson": { "name": "Sanjiv Sivaraman", "role": "CEO" },
+  "phone": { "display": "+91 98947 46686", "tel": "+919894746686" },
+  "whatsapp": "https://wa.me/919894746686",
+  "office": {
+    "label": "Club office",
+    "address": "Building #700, 103, 1st Floor, 6th A Cross, 3rd Block, Koramangala, Bengaluru 560034",
+    "street": "Building #700, 103, 1st Floor, 6th A Cross, 3rd Block, Koramangala",
+    "locality": "Bengaluru", "region": "Karnataka", "postcode": "560034",
+    "maps": "https://www.google.com/maps/search/?api=1&query=103%2C%206th%20A%20Cross%2C%203rd%20Block%2C%20Koramangala%2C%20Bengaluru%20560034",
+    "embed": "https://maps.google.com/maps?q=6th%20A%20Cross%2C%203rd%20Block%2C%20Koramangala%2C%20Bengaluru%20560034&z=16&output=embed"
+  },
+  "training": {
+    "label": "Training ground",
+    "address": "HAL Sports Club, Survey No. 9, HAL Old Airport Rd, opp. Administrative Building, Vimanapura, Bengaluru, Karnataka 560017",
+    "maps": "https://www.google.com/maps/search/?api=1&query=HAL%20Sports%20Club%2C%20Vimanapura%2C%20Bengaluru%20560017",
+    "embed": "https://maps.google.com/maps?q=HAL%20Sports%20Club%2C%20Vimanapura%2C%20Bengaluru%20560017&z=15&output=embed"
+  },
+  "social": []
+}

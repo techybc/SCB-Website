@@ -1,0 +1,12 @@
+---
+import site from '../data/site.json';
+---
+<div class="cgrid">
+  <div class="c"><h3>{site.office.label}</h3><p>{site.office.address}</p><a href={site.office.maps} target="_blank" rel="noopener">Open in Maps</a></div>
+  <div class="c"><h3>{site.training.label}</h3><p>{site.training.address}</p><a href={site.training.maps} target="_blank" rel="noopener">Open in Maps</a></div>
+  <div class="c"><h3>Talk to us</h3>
+    <p>{site.contactPerson.name}, {site.contactPerson.role}<br /><a href={`mailto:${site.emails.management}`}>{site.emails.management}</a></p>
+    <p>Operations and trials<br /><a href={`mailto:${site.emails.operations}`}>{site.emails.operations}</a></p>
+    <p>Phone <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a><br />WhatsApp <a href={site.whatsapp}>Message us</a></p>
+  </div>
+</div>

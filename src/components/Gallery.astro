@@ -1,0 +1,15 @@
+---
+import Pic from './Pic.astro';
+import gallery from '../data/gallery.json';
+interface Props { limit?: number }
+const items = gallery.slice(0, Astro.props.limit ?? gallery.length);
+---
+<div class="gallery">
+  {items.map(g => (
+    <figure class:list={[g.cls]}>
+      <Pic img={g.img} alt={g.alt} sizes={g.cls === 'w' ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 50vw, 25vw'} class="fill" />
+      <figcaption>{g.alt}</figcaption>
+    </figure>
+  ))}
+</div>
+

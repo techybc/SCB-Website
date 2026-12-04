@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import TrialForm from '../components/TrialForm.astro';
+import Pic from '../components/Pic.astro';
+import site from '../data/site.json';
+const wa = `${site.whatsapp}?text=Hi%20SCB%2C%20I%27d%20like%20to%20ask%20about%20player%20trials.`;
+---
+<Base title="Player trials" description="Register for player trials with Sporting Club Bengaluru. Send your details, a playing photo and highlights.">
+  <PageHead kicker="Trials and registrations" title="Be part of SCB" lead="Sporting Club Bengaluru welcomes talented and aspiring footballers who want to take their football journey to the next level." img="strike-42" alt="An SCB player strikes a long ball" pos="50% 35%">
+    <div class="ctas"><a class="btn dark" href="#register">Register for trials</a><a class="btn line" href={wa}>Ask on WhatsApp</a></div>
+  </PageHead>
+  <section class="band join"><div class="wrap">
+    <div>
+      <p class="k">How to apply</p>
+      <h2>Tell us about your game</h2>
+      <p>Fill in the form and the club's operations team will get back to you. Have these ready:</p>
+      <ul class="need"><li>Your playing details and experience</li><li>A recent photo of you playing</li><li>Match footage or a highlights video, if you have one</li></ul>
+      <div class="wa"><a class="btn gold" href={wa}>Ask on WhatsApp</a><span>{site.phone.display}</span></div>
+      <Pic img="tunnel" alt="SCB players wait in the tunnel before a match" sizes="(max-width: 860px) 100vw, 45vw" />
+    </div>
+    <TrialForm />
+  </div></section>
+</Base>

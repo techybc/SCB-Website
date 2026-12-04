@@ -1,0 +1,11 @@
+[
+  { "img": "celebration", "alt": "SCB players applaud the supporters after a match", "cls": "w" },
+  { "img": "keeper-save", "alt": "A goalmouth scramble as the keeper rises to punch the ball", "cls": "t" },
+  { "img": "strike-37", "alt": "An SCB midfielder strikes the ball" },
+  { "img": "coach-touchline", "alt": "The coach directs play from the touchline", "cls": "t" },
+  { "img": "bench", "alt": "SCB substitutes on the bench", "cls": "w" },
+  { "img": "corner-kick", "alt": "An SCB player takes a corner" },
+  { "img": "handshakes", "alt": "Pre-match handshakes between the two teams", "cls": "w" },
+  { "img": "focus-bw", "alt": "An SCB player in focus before kick-off" },
+  { "img": "strike-42", "alt": "An SCB player lines up a long ball" }
+]

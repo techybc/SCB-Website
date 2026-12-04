@@ -1,0 +1,8 @@
+---
+import honours from '../data/honours.json';
+---
+<ol class="tl">
+  {honours.map(h => (
+    <li class:list={{ fut: h.future }}><span class="y">{h.year}</span><span class="dot"></span><b>{h.competition}</b><small>{h.result}</small></li>
+  ))}
+</ol>

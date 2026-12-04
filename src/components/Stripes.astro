@@ -1,0 +1,6 @@
+---
+interface Props { both?: boolean }
+const { both = true } = Astro.props;
+---
+{both && <svg class="stripes l" aria-hidden="true"><use href="#tiger" /></svg>}
+<svg class="stripes r" aria-hidden="true"><use href="#tiger" /></svg>

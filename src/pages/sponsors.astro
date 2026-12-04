@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SponsorWall from '../components/SponsorWall.astro';
+import SponsorForm from '../components/SponsorForm.astro';
+import sp from '../data/sponsors.json';
+---
+<Base title="Sponsors and partners" description="Sporting Club Bengaluru's sponsors and partners, and how your brand can partner with SCB: jersey, stadium, digital and match-day branding.">
+  <PageHead kicker="Sponsors and partners" title="Our partners" lead="The businesses that back Sporting Club Bengaluru on and off the pitch." img="kit" alt="An SCB player in the gold and maroon match kit" pos="50% 30%">
+    <div class="ctas"><a class="btn dark" href="#partner-with-scb">Partner with SCB</a></div>
+  </PageHead>
+  <section class="band"><div class="wrap"><SponsorWall /></div></section>
+  <section class="band pw" id="partner-with-scb"><div class="wrap">
+    <div>
+      <p class="k">Partner with SCB</p>
+      <h2>Put your brand behind Bengaluru's club</h2>
+      <p class="intro" style="margin:0">Reach supporters, families and players across Karnataka with a partnership built around your goals.</p>
+      <ul class="opps">{sp.opportunities.map(o => <li><b>{o.name}</b><span>{o.text}</span></li>)}</ul>
+    </div>
+    <SponsorForm />
+  </div></section>
+</Base>

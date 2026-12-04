@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+interface Props { title?: string; description: string; image?: string }
+const { title, description, image = '/og.jpg' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  ['/news', 'News'], ['/fixtures', 'Fixtures'], ['/squad', 'Squad'], ['/club', 'Club'],
+  ['/trials', 'Trials'], ['/sponsors', 'Sponsors'], ['/contact', 'Contact'],
+];
+const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'SportsTeam', name: site.name, alternateName: site.short,
+  sport: 'Football', url: site.url, logo: `${site.url}/img/crest.png`, email: site.emails.operations,
+  telephone: site.phone.tel, slogan: site.tagline,
+  address: { '@type': 'PostalAddress', streetAddress: site.office.street, addressLocality: site.office.locality,
+    addressRegion: site.office.region, postalCode: site.office.postcode, addressCountry: 'IN' },
+  employee: { '@type': 'Person', name: site.contactPerson.name, jobTitle: site.contactPerson.role, email: site.emails.management },
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="theme-color" content="#80173E" />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon-32.png" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={new URL(image, site.url).href} />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Noto+Sans+Kannada:wght@500&display=swap" rel="stylesheet" />
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tiger" viewBox="0 0 400 720" preserveAspectRatio="none">
+    <path d="M0 34C96 40 196 64 262 104C178 90 86 90 0 100Z"/>
+    <path d="M0 150C126 148 250 176 340 236C268 214 204 210 150 214C204 228 244 246 268 268C182 242 84 238 0 244Z"/>
+    <path d="M0 304C82 300 156 314 210 342C146 334 74 338 0 348Z"/>
+    <path d="M0 404C144 398 276 434 372 498C278 470 216 462 170 464C214 478 246 494 262 512C176 486 84 480 0 488Z"/>
+    <path d="M0 560C72 556 144 568 196 594C134 590 62 596 0 606Z"/>
+    <path d="M0 646C112 642 224 666 300 706C204 692 102 692 0 700Z"/>
+  </symbol>
+  <symbol id="player" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax meet"><circle cx="100" cy="62" r="40"/><path d="M14 220C18 150 52 118 100 118S182 150 186 220Z"/></symbol>
+</svg>
+
+<div class="util"><div class="wrap">
+  <span class="kn" lang="kn">{site.kannadaLine}</span>
+  <div><span><a href={site.whatsapp}>WhatsApp {site.phone.display}</a></span><span><a href={`mailto:${site.emails.operations}`}>{site.emails.operations}</a></span></div>
+</div></div>
+
+<header class="site"><div class="nav">
+  <a class="brand" href="/"><img src="/img/crest-160.webp" alt="" width="80" height="95" />Sporting Club<br />Bengaluru</a>
+  <nav class="links" id="links" aria-label="Main">
+    {nav.map(([href, label]) => <a href={href} aria-current={current(href)}>{label}</a>)}
+  </nav>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <a class="btn dark" href="/trials#register">Register for trials</a>
+</div></header>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer class="site"><div class="wrap">
+  <img src="/img/crest-160.webp" alt="Sporting Club Bengaluru crest" width="80" height="95" loading="lazy" />
+  <div>
+    <p class="big">We are SCB</p>
+    <p style="margin:0">Sporting Club Bengaluru, Karnataka. Follow {site.hashtag}</p>
+    <p class="contact"><a href={`mailto:${site.emails.operations}`}>{site.emails.operations}</a> · <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
+  </div>
+  <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+</div><div class="fine"><span>© {new Date().getFullYear()} {site.name}</span><span>scblr.com</span></div></footer>
+
+<script>
+  const menu = document.getElementById('menu')!, links = document.getElementById('links')!;
+  const set = (o: boolean) => { links.classList.toggle('open', o); menu.setAttribute('aria-expanded', String(o)); menu.textContent = o ? 'Close' : 'Menu'; };
+  menu.addEventListener('click', () => set(!links.classList.contains('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { set(false); menu.focus(); } });
+
+  // Accessible tabs: [data-tabs] containing [role=tab] buttons with aria-controls
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(list => {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const pick = (t: HTMLButtonElement) => tabs.forEach(x => {
+      const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls')!); if (p) p.hidden = !on;
+      if (on) list.dispatchEvent(new CustomEvent('tabchange', { detail: p }));
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus();
+      });
+    });
+  });
+</script>
+</body>
+</html>

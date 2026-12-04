@@ -1,0 +1,12 @@
+---
+interface Props { p: { name?: string; number?: number | string; role: string; photo?: string }; staff?: boolean }
+const { p, staff = false } = Astro.props;
+---
+<article class="p">
+  <div class="ph">
+    {p.photo ? <img src={p.photo} alt={p.name ?? ''} loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1" />
+      : <svg aria-hidden="true"><use href="#player" /></svg>}
+    {!staff && <span class="no">{p.number ?? '#'}</span>}
+  </div>
+  <div class="info"><b>{p.name ?? (staff ? 'Staff name' : 'Player name')}</b><span>{p.role}</span></div>
+</article>

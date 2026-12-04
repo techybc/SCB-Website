@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import fx from '../data/fixtures.json';
+type M = { sample?: boolean; date: string; time?: string; competition: string; matchday?: number; opponent: string; home: boolean; venue: string; score?: { scb: number; opp: number }; report?: string };
+const fixtures = fx.fixtures as M[], results = fx.results as M[];
+const day = (d: string) => d === 'TBA' ? 'TBA' : new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const title = (m: M) => m.home ? `Sporting Club Bengaluru vs ${m.opponent}` : `${m.opponent} vs Sporting Club Bengaluru`;
+---
+<Base title="Fixtures and results" description="Sporting Club Bengaluru fixtures, results and match reports.">
+  <PageHead kicker="Fixtures and results" title="Matchday" lead="Every SCB fixture, result and match report, in one place." img="handshakes" alt="SCB and their opponents shake hands before kick-off" />
+  <section class="band"><div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Fixtures and results" data-tabs>
+      <button role="tab" id="t-fix" aria-controls="p-fix" aria-selected="true">Fixtures</button>
+      <button role="tab" id="t-res" aria-controls="p-res" aria-selected="false" tabindex="-1">Results</button>
+    </div>
+    <div class="fx" id="p-fix" role="tabpanel" aria-labelledby="t-fix">
+      {fixtures.map(m => (
+        <div class="row">
+          <span class="d">{day(m.date)}{m.time && <small>{m.time}</small>}</span>
+          <span class="t">{title(m)}<small>{m.competition}{m.matchday && `, Matchday ${m.matchday}`} · {m.home ? 'Home' : 'Away'}</small></span>
+          <span class="m">{m.venue}{m.sample && <><br /><span class="sample">Sample</span></>}</span>
+        </div>
+      ))}
+      {fixtures.some(m => m.sample) && <p class="note">Sample layout. Fixtures appear here once the league confirms the schedule.</p>}
+    </div>
+    <div class="fx" id="p-res" role="tabpanel" aria-labelledby="t-res" hidden>
+      {results.length ? results.map(m => (
+        <div class="row">
+          <span class="d">{day(m.date)}</span>
+          <span class="t">{title(m)}<small>{m.competition} · {m.venue}</small></span>
+          <span class="m"><span class="score">{m.home ? `${m.score!.scb}–${m.score!.opp}` : `${m.score!.opp}–${m.score!.scb}`}</span>{m.report && <><br /><a class="more" href={m.report}>Match report</a></>}</span>
+        </div>
+      )) : <div class="empty">Results will appear here after each match, with the score and a link to the match report.</div>}
+    </div>
+  </div></section>
+</Base>

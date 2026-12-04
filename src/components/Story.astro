@@ -1,0 +1,17 @@
+---
+import Pic from './Pic.astro';
+import { fmtDate } from '../lib/img';
+interface Props { entry: any; variant?: 'lead' | 'side' | 'card' }
+const { entry, variant = 'card' } = Astro.props;
+const d = entry.data;
+const sizes = variant === 'lead' ? '(max-width: 820px) 100vw, 60vw' : variant === 'side' ? '140px' : '(max-width: 640px) 100vw, 33vw';
+---
+<a class:list={['story', { lead: variant === 'lead' }]} href={`/news/${entry.id}`}>
+  <Pic img={d.image} alt={d.imageAlt} sizes={sizes} eager={variant === 'lead'} />
+  <div>
+    <p class="k">{d.category}{d.sample && <> <span class="sample">Sample</span></>}</p>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    {d.date && <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>}
+  </div>
+</a>

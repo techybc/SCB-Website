@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Timeline from '../components/Timeline.astro';
+import Vision from '../components/Vision.astro';
+import Gallery from '../components/Gallery.astro';
+import Pic from '../components/Pic.astro';
+import site from '../data/site.json';
+---
+<Base title="The club" description="Sporting Club Bengaluru: a professional football club from Bengaluru, Karnataka. Our story, honours and vision.">
+  <PageHead kicker="The club" title="Bengaluru's own football club" lead="A professional football club from Bengaluru, Karnataka, building towards the top of Indian football." img="celebration" alt="SCB players applaud the supporters" />
+  <section class="band"><div class="wrap">
+    <div class="club">
+      <div><h2>Who we are</h2></div>
+      <div>
+        <p>Sporting Club Bengaluru is a professional football club based in Bengaluru, Karnataka, committed to developing competitive football talent and becoming a leading institution in Indian football.</p>
+        <p>We're building a complete football ecosystem: professional team management, youth development, grassroots participation and close ties with our community.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band honours" id="honours"><div class="wrap">
+    <h2>Honours and milestones</h2>
+    <p class="intro">BDFA Super Division champions, I-League 2 champions, I-League debutants. The next targets: the I-League in 2027 and the Indian Super League in 2028.</p>
+    <Timeline />
+  </div></section>
+
+  <section class="band" id="vision"><div class="wrap">
+    <h2>Our vision</h2>
+    <p class="intro">Where Sporting Club Bengaluru is going, and how we'll get there.</p>
+    <Vision />
+  </div></section>
+
+  <section class="band soft" id="training"><div class="wrap club">
+    <div>
+      <p class="k">Training ground</p>
+      <h2>HAL Sports Club</h2>
+      <p>{site.training.address}</p>
+      <a class="more" href={site.training.maps} target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+    <Pic img="warmup-strike" alt="An SCB player strikes the ball during a session" sizes="(max-width: 860px) 100vw, 50vw" class="tg" />
+  </div></section>
+
+  <section class="band" id="gallery"><div class="wrap">
+    <h2>Gallery</h2>
+    <Gallery />
+  </div></section>
+</Base>
+<style>.tg{border-radius:14px;aspect-ratio:4/3}</style>
