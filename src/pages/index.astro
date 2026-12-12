@@ -60,7 +60,7 @@ type Slot = { name?: string; short?: string; logo?: string };
     <div class="head-row"><h2>Our partners</h2><a class="more" href="/sponsors">All partners</a></div>
     <p class="intro">The businesses that back Sporting Club Bengaluru on and off the pitch.</p>
     <div class="strip">{sponsorTiers.map(t => { const s = (t.slots[0] ?? {}) as Slot; return s.name
-      ? <a class="logo real" href="/sponsors">{s.logo ? <img src={s.logo} alt={s.name} /> : <span><b>{s.short ?? s.name}</b><small>{t.name}</small></span>}</a>
+      ? <a class="logo real" href="/sponsors"><span>{s.logo ? <img src={s.logo} alt={s.name} /> : <b>{s.short ?? s.name}</b>}<small>{t.name}</small></span></a>
       : <div class="logo">{t.name}</div>; })}</div>
     <div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn dark" href="/sponsors#partner-with-scb">Partner with SCB</a></div>
   </div></section>
