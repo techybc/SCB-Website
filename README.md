@@ -64,7 +64,7 @@ Both forms validate in the browser, then open a pre-filled email (`mailto:`):
 - Squad list, player profiles, staff and approved headshots
 - Fixtures, results, home ground name
 - Real news stories (the four in `src/content/news/` are marked `sample: true`)
-- Sponsor logos, descriptions and links
+- Sponsor logos for A2Z Logistics, Gammen and MS Sportswear (shown as wordmarks for now), a high-res Kauvery Hospital logo (current one is from kauveryhospital.com, 148 px), sponsor descriptions and website links
 - Social media handles
 
 ## To confirm with the club
@@ -72,4 +72,3 @@ Both forms validate in the browser, then open a pre-filled email (`mailto:`):
 - Kannada line in the top bar ("ನಮ್ಮ ಬೆಂಗಳೂರು, ನಮ್ಮ ಕ್ಲಬ್": "Our Bengaluru, our club")
 - Sponsorship enquiries going to sanjiv@scblr.com
 - One-line descriptions of each sponsorship opportunity, and the trial form's position list
-- Whether the "A2Z" logo on the match kit is a sponsor that should appear on the Sponsors page

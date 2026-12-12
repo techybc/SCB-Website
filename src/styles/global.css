@@ -245,3 +245,6 @@ footer.site .fine{max-width:1240px;margin:36px auto 0;padding-top:18px;border-to
 @media(prefers-reduced-motion:reduce){.stripes{animation:none}html{scroll-behavior:auto}.pic img{transition:none}a:hover .pic img{transform:none}}
 a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decoration:none;color:var(--ink)}.logo.real span{display:grid;text-align:center;line-height:1.2}.logo.real small{font-size:12px;color:var(--mute);font-weight:600}
 .logo.word{font:900 34px/1 var(--f);font-stretch:62%;color:var(--maroon);background:var(--soft)}
+.title .logo.word{font-size:64px}.strip .logo img{max-height:56px}
+.logo{overflow:hidden}.logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}.logo:has(img){background:#fff}
+.title .logo img{max-height:130px}.small .logo img{max-height:44px}

@@ -10,9 +10,9 @@ const empty = tiers.some(t => t.slots.some(s => !s.name));
 {title.map(t => (
   <div class="tier title"><h3>{t.name}</h3><div class="slots">{t.slots.map(s => (
     <div class:list={['slot', { real: s.name }]}>
-      <div class="logo">{s.logo ? <img src={s.logo} alt={s.name} /> : 'Title sponsor logo'}</div>
+      <div class:list={['logo', { word: s.name && !s.logo }]}>{s.logo ? <img src={s.logo} alt={s.name} /> : s.name ? (s.short ?? s.name) : 'Title sponsor logo'}</div>
       <b>{s.name ?? 'Partner name'}</b><p>{s.description ?? 'A short description of the partner and what they do.'}</p>
-      {s.url ? <a href={s.url} rel="noopener" target="_blank">Visit website</a> : <a href="/sponsors#partner-with-scb">Become our title sponsor</a>}
+      {s.url ? <a href={s.url} rel="noopener" target="_blank">Visit website</a> : !s.name && <a href="/sponsors#partner-with-scb">Become our title sponsor</a>}
     </div>))}</div></div>
 ))}
 <div class="tier"><div class="slots">{major.map(t => t.slots.map(s => (

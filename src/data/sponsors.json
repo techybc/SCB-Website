@@ -5,7 +5,13 @@
       "name": "Title sponsor",
       "size": "title",
       "slots": [
-        {}
+        {
+          "name": "A2Z Logistics India Pvt. Ltd.",
+          "short": "A2Z Logistics",
+          "description": "Title sponsor of Sporting Club Bengaluru, on the front of the match kit.",
+          "logo": "",
+          "url": ""
+        }
       ]
     },
     {
@@ -13,9 +19,9 @@
       "size": "major",
       "slots": [
         {
-          "name": "A2Z Logistics India Pvt. Ltd.",
-          "short": "A2Z Logistics",
-          "description": "Front-of-shirt sponsor on the Sporting Club Bengaluru match kit.",
+          "name": "Gammen World Sports and Entertainment",
+          "short": "Gammen",
+          "description": "Principal sponsor of Sporting Club Bengaluru.",
           "logo": "",
           "url": ""
         }
@@ -25,14 +31,26 @@
       "name": "Official kit partner",
       "size": "major",
       "slots": [
-        {}
+        {
+          "name": "MS Sportswear",
+          "short": "MS Sportswear",
+          "description": "Official kit partner of Sporting Club Bengaluru.",
+          "logo": "",
+          "url": ""
+        }
       ]
     },
     {
       "name": "Medical partner",
       "size": "major",
       "slots": [
-        {}
+        {
+          "name": "Kauvery Hospital",
+          "short": "Kauvery Hospital",
+          "description": "Medical partner of Sporting Club Bengaluru.",
+          "logo": "/img/partners/kauvery-hospital.png",
+          "url": "https://www.kauveryhospital.com"
+        }
       ]
     },
     {
