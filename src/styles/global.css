@@ -200,7 +200,8 @@ input[type=file]{padding:9px}.err{color:light-dark(#B0203A,#FF8A9E);font-size:14
 .checks input,label.tick input{width:22px;min-height:22px;height:22px;accent-color:var(--maroon);flex:none}
 fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:15px;margin-bottom:8px}
 .guardian{display:grid;gap:16px;padding:16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--gold)}.guardian[hidden]{display:none}.guardian p{margin:0;font-size:15px;color:var(--mute)}
-form.f .fine{font-size:13px;color:var(--mute);margin:0}form.f .err{color:light-dark(#B0203A,#FF8A9E)}form.f .done p{color:var(--ink)}
+form.f .fine{font-size:13px;color:var(--mute);margin:0}form.f .req{color:light-dark(#B0203A,#FF8A9E);font-weight:700;margin-left:3px}
+form.f .err{color:light-dark(#B0203A,#FF8A9E)}form.f .done p{color:var(--ink)}
 @media(max-width:860px){.join>.wrap,.pw>.wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.two,.checks{grid-template-columns:1fr}}
 

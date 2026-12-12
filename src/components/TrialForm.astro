@@ -5,26 +5,27 @@ const positions = ['Goalkeeper','Centre-back','Full-back','Defensive midfielder'
 ---
 <form class="f" id="register" novalidate data-to={to} data-subj="Trial registration" data-form>
   <h3>Trial registration</h3>
-  <label>Full name<input name="Full name" autocomplete="name" required /></label>
+  <p class="fine">Fields marked <b class="req">*</b> are required.</p>
+  <label><span>Full name<b class="req" aria-hidden="true">*</b></span><input name="Full name" autocomplete="name" required /></label>
   <div class="two">
-    <label>Date of birth<input type="date" name="Date of birth" required /></label>
-    <label>Preferred position<select name="Preferred position" required><option value="">Choose a position</option>{positions.map(p => <option>{p}</option>)}</select></label>
+    <label><span>Date of birth<b class="req" aria-hidden="true">*</b></span><input type="date" name="Date of birth" required /></label>
+    <label><span>Preferred position<b class="req" aria-hidden="true">*</b></span><select name="Preferred position" required><option value="">Choose a position</option>{positions.map(p => <option>{p}</option>)}</select></label>
   </div>
   <div class="guardian" hidden>
     <p>You're under 18, so we also need a parent or guardian's details.</p>
     <div class="two">
-      <label>Parent or guardian name<input name="Parent or guardian name" disabled /></label>
-      <label>Parent or guardian phone<input type="tel" name="Parent or guardian phone" disabled /></label>
+      <label><span>Parent or guardian name<b class="req" aria-hidden="true">*</b></span><input name="Parent or guardian name" disabled /></label>
+      <label><span>Parent or guardian phone<b class="req" aria-hidden="true">*</b></span><input type="tel" name="Parent or guardian phone" disabled /></label>
     </div>
-    <label class="tick"><input type="checkbox" name="Guardian consent" disabled />My parent or guardian agrees to this application</label>
+    <label class="tick"><input type="checkbox" name="Guardian consent" disabled /><span>My parent or guardian agrees to this application<b class="req" aria-hidden="true">*</b></span></label>
   </div>
-  <label>Current club or academy<input name="Current club or academy" required /></label>
-  <label>Football experience<textarea name="Football experience" placeholder="Teams, leagues, tournaments and years played" required></textarea></label>
+  <label><span>Current club or academy<b class="req" aria-hidden="true">*</b></span><input name="Current club or academy" required /></label>
+  <label><span>Football experience<b class="req" aria-hidden="true">*</b></span><textarea name="Football experience" placeholder="Teams, leagues, tournaments and years played" required></textarea></label>
   <div class="two">
-    <label>Contact number<input type="tel" name="Contact number" autocomplete="tel" required /></label>
-    <label>Email address<input type="email" name="Email address" autocomplete="email" required /></label>
+    <label><span>Contact number<b class="req" aria-hidden="true">*</b></span><input type="tel" name="Contact number" autocomplete="tel" required /></label>
+    <label><span>Email address<b class="req" aria-hidden="true">*</b></span><input type="email" name="Email address" autocomplete="email" required /></label>
   </div>
-  <label>Recent playing photo<input type="file" name="Photo" accept="image/*" required /></label>
+  <label><span>Recent playing photo<b class="req" aria-hidden="true">*</b></span><input type="file" name="Photo" accept="image/*" required /></label>
   <label><span>Match footage or highlights link <i>(optional)</i></span><input type="url" name="Highlights link" placeholder="YouTube or Google Drive link" /></label>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
   <p class="err" role="alert"></p>
