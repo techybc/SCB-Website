@@ -8,9 +8,9 @@
         {
           "name": "A2Z Logistics India Pvt. Ltd.",
           "short": "A2Z Logistics",
-          "description": "Title sponsor of Sporting Club Bengaluru, on the front of the match kit.",
+          "description": "An international freight forwarder in business since 1960, handling ocean, air and road freight, customs clearance and warehousing for companies shipping to and from India. A2Z is an IATA-certified air cargo agent and SCB's title sponsor, on the front of the match kit.",
           "logo": "/img/partners/a2z-logistics.svg",
-          "url": ""
+          "url": "https://www.a2zlogistics.com/"
         }
       ]
     },
@@ -19,9 +19,9 @@
       "size": "major",
       "slots": [
         {
-          "name": "Gammen World Sports and Entertainment",
+          "name": "Gammen World Sports Entertainment Private Limited",
           "short": "Gammen",
-          "description": "Principal sponsor of Sporting Club Bengaluru.",
+          "description": "An Indian sports and entertainment company, founded in 2025, that stages large-scale sporting events, runs youth football development programmes for players aged 7 to 17, and produces sports broadcasts and community events.",
           "logo": "/img/partners/gammen.webp",
           "url": "https://gammensports.com/",
           "logoBg": "linear-gradient(180deg,#44039b,#3a0286)"
@@ -35,7 +35,7 @@
         {
           "name": "MS Sportswear",
           "short": "MS Sportswear",
-          "description": "Official kit partner of Sporting Club Bengaluru.",
+          "description": "A manufacturer of performance athletic clothing for running, team sports and training. As official kit partner, MS makes the SCB kit.",
           "logo": "/img/partners/ms-sportswear.svg",
           "url": "https://www.mssportswear.in/"
         }
@@ -48,7 +48,7 @@
         {
           "name": "Kauvery Hospital",
           "short": "Kauvery Hospital",
-          "description": "Medical partner of Sporting Club Bengaluru.",
+          "description": "A multispeciality hospital group with hospitals across Tamil Nadu and in Bengaluru, at Electronic City and Marathahalli. Kauvery is SCB's medical partner.",
           "logo": "/img/partners/kauvery-hospital.png",
           "url": "https://www.kauveryhospital.com"
         }

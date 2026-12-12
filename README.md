@@ -64,7 +64,7 @@ Both forms validate in the browser, then open a pre-filled email (`mailto:`):
 - Squad list, player profiles, staff and approved headshots
 - Fixtures, results, home ground name
 - Real news stories (the four in `src/content/news/` are marked `sample: true`)
-- A high-res Kauvery Hospital logo (current one is from kauveryhospital.com, 148 px), the A2Z Logistics website link, and final sponsor descriptions
+- A high-res Kauvery Hospital logo (current one is from kauveryhospital.com, 148 px); the club should approve the sponsor descriptions (written from each company's website)
 - Social media handles
 
 ## To confirm with the club
