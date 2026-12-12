@@ -1,5 +1,5 @@
 {
-  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Slots left empty show as placeholders.",
+  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Slots left empty show as placeholders. Optional logoBg (CSS colour/gradient) for logos made for a dark background.",
   "tiers": [
     {
       "name": "Title sponsor",
@@ -22,8 +22,9 @@
           "name": "Gammen World Sports and Entertainment",
           "short": "Gammen",
           "description": "Principal sponsor of Sporting Club Bengaluru.",
-          "logo": "",
-          "url": ""
+          "logo": "/img/partners/gammen.webp",
+          "url": "https://gammensports.com/",
+          "logoBg": "linear-gradient(180deg,#44039b,#3a0286)"
         }
       ]
     },
@@ -36,7 +37,7 @@
           "short": "MS Sportswear",
           "description": "Official kit partner of Sporting Club Bengaluru.",
           "logo": "/img/partners/ms-sportswear.svg",
-          "url": ""
+          "url": "https://www.mssportswear.in/"
         }
       ]
     },

@@ -249,3 +249,4 @@ a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decorati
 .logo{overflow:hidden}.logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}.logo:has(img){background:#fff}
 .title .logo img{max-height:130px}.small .logo img{max-height:44px}
 .strip .logo{height:104px}.strip .logo.real span{justify-items:center;gap:6px}.strip .logo img{max-height:56px}
+.logo.dark small{color:#E6DAF5}.logo.dark img{max-height:52px}
