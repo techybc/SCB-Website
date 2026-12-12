@@ -2,11 +2,14 @@
 import sp from '../data/sponsors.json';
 type Slot = { name?: string; short?: string; logo?: string; logoBg?: string; description?: string; url?: string };
 const bg = (s: Slot) => (s.logoBg ? `background:${s.logoBg}` : undefined);
-const tiers = sp.tiers as { name: string; size: string; slots: Slot[] }[];
+// Only show partners that exist: empty slots and empty tiers are hidden.
+const tiers = (sp.tiers as { name: string; size: string; slots: Slot[] }[])
+  .map(t => ({ ...t, slots: t.slots.filter(s => s.name) }))
+  .filter(t => t.slots.length);
 const title = tiers.filter(t => t.size === 'title');
 const major = tiers.filter(t => t.size === 'major');
 const small = tiers.filter(t => t.size === 'small');
-const empty = tiers.some(t => t.slots.some(s => !s.name));
+
 ---
 {title.map(t => (
   <div class="tier title"><h3>{t.name}</h3><div class="slots">{t.slots.map(s => (
@@ -16,16 +19,15 @@ const empty = tiers.some(t => t.slots.some(s => !s.name));
       {s.url ? <a href={s.url} rel="noopener" target="_blank">Visit website</a> : !s.name && <a href="/sponsors#partner-with-scb">Become our title sponsor</a>}
     </div>))}</div></div>
 ))}
-<div class="tier"><div class="slots">{major.map(t => t.slots.map(s => (
+{major.length > 0 && <div class="tier major"><div class="slots">{major.map(t => t.slots.map(s => (
   <div><h3 class="tier-h">{t.name}</h3>
     <div class:list={['slot', { real: s.name }]}>
       <div class:list={['logo', { word: s.name && !s.logo, dark: s.logoBg }]} style={bg(s)}>{s.logo ? <img src={s.logo} alt={s.name} /> : s.name ? (s.short ?? s.name) : 'Logo'}</div>
       <b>{s.name ?? 'Partner name'}</b><p>{s.description ?? 'A short description of the partner.'}</p>
       {s.url ? <a href={s.url} rel="noopener" target="_blank">Visit website</a> : !s.name && <a href="/sponsors#partner-with-scb">Enquire about this slot</a>}
-    </div></div>)))}</div></div>
+    </div></div>)))}</div></div>}
 {small.map(t => (
   <div class="tier small"><h3>{t.name}</h3><div class="slots">{t.slots.map(s => (
     <div class:list={['slot', { real: s.name }]}>{s.url ? <a class:list={['logo', { dark: s.logoBg }]} style={bg(s)} href={s.url} rel="noopener" target="_blank">{s.logo ? <img src={s.logo} alt={s.name} /> : s.name}</a> : <div class="logo">{s.name ?? 'Logo'}</div>}</div>
   ))}</div></div>
 ))}
-{empty && <p class="note">Empty partner slots are placeholders. Each partner gets its logo, a short description and a link to its website.</p>}

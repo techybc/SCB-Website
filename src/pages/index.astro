@@ -11,7 +11,7 @@ import sp from '../data/sponsors.json';
 
 const news = sortNews(await getCollection('news')).slice(0, 4);
 const [lead, ...side] = news;
-const sponsorTiers = sp.tiers.filter(t => t.size !== 'small');
+const sponsorTiers = sp.tiers.filter(t => t.size !== 'small' && t.slots.some(s => 'name' in s));
 type Slot = { name?: string; short?: string; logo?: string; logoBg?: string };
 ---
 <Base description="Sporting Club Bengaluru (SCB) is Bengaluru's professional football club. I-League 2 champions 2023–24. News, fixtures, squad, player trials and partnerships. #WeAreSCB">
