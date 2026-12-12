@@ -7,7 +7,7 @@ const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tag
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
-  ['/news', 'News'], ['/fixtures', 'Fixtures'], ['/squad', 'Squad'], ['/club', 'Club'],
+  ['/news', 'News'], ['/squad', 'Squad'], ['/club', 'Club'],
   ['/trials', 'Trials'], ['/sponsors', 'Sponsors'], ['/contact', 'Contact'],
 ];
 const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);

@@ -16,7 +16,6 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 |---|---|
 | Home | `src/pages/index.astro` |
 | News list and articles | `src/pages/news/` |
-| Fixtures and results | `src/pages/fixtures.astro` |
 | Squad | `src/pages/squad.astro` |
 | Club (story, honours, vision, training ground, gallery) | `src/pages/club.astro` |
 | Trials (registration form) | `src/pages/trials.astro` |
@@ -28,7 +27,7 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | What | Where |
 |---|---|
 | News story | Add a `.md` file to `src/content/news/` (copy an existing one). Set `date:` and remove `sample: true` for real stories. |
-| Fixtures, results, next match | `src/data/fixtures.json` |
+| Next match (home page bar) | `src/data/fixtures.json` (`nextMatch`) |
 | Squad and staff | `src/data/squad.json` (add `name`, `number`, `photo`) and set `"placeholder": false` |
 | Sponsors | `src/data/sponsors.json` (fill `name`, `logo`, `description`, `url` per slot) |
 | Honours timeline | `src/data/honours.json` |
