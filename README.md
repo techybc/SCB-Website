@@ -27,7 +27,6 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | What | Where |
 |---|---|
 | News story | Add a `.md` file to `src/content/news/` (copy an existing one). Set `date:` and remove `sample: true` for real stories. |
-| Next match (home page bar) | `src/data/fixtures.json` (`nextMatch`) |
 | Squad and staff | `src/data/squad.json` (add `name`, `number`, `photo`) and set `"placeholder": false` |
 | Sponsors | `src/data/sponsors.json` (fill `name`, `logo`, `description`, `url` per slot) |
 | Honours timeline | `src/data/honours.json` |
