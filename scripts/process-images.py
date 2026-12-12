@@ -22,6 +22,7 @@ PHOTOS = {
     "keeper-save": "edited/gyjf (28 of 43).jpg",
     "coach-touchline": "edited/gyjf (10 of 43).jpg",
     "player-strike": os.path.join(ROOT, "assets", "photos", "player-strike.webp"),  # club page hero (supplied separately)
+    "team-huddle": os.path.join(ROOT, "assets", "photos", "team-huddle.webp"),  # trials page hero (supplied separately)
 }
 
 
