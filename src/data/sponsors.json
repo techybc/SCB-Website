@@ -36,7 +36,8 @@
           "name": "MS Sportswear",
           "short": "MS Sportswear",
           "description": "A manufacturer of performance athletic clothing for running, team sports and training. As official kit partner, MS makes the SCB kit.",
-          "logo": "/img/partners/ms-sportswear.svg",
+          "logo": "/img/partners/ms-sportswear-white.svg",
+          "logoBg": "#000",
           "url": "https://www.mssportswear.in/"
         }
       ]
