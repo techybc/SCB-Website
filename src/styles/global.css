@@ -66,11 +66,11 @@ header.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:
 .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--deep);max-width:46ch;margin:28px auto 26px;font-weight:500}
 .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .hero .tag{margin:22px 0 0;font-weight:800;font-size:15px;color:var(--maroon)}
-.stage{position:relative;max-width:1240px;margin:0 auto;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -10px 40px -18px rgba(58,10,28,.5)}
-.stage img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 0}
-.stage figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 14px;text-align:left;color:#fff;font-size:14px;font-weight:600;background:linear-gradient(transparent,rgba(31,7,16,.75))}
+
+
+
 @media(max-width:640px){.stripes{width:44px}.hero-in{padding:0 30px}.poster{flex-wrap:wrap;font-size:clamp(60px,19vw,104px);gap:0 .18em}.poster img{order:-1;flex:0 0 auto;height:clamp(170px,52vw,230px);margin:0 calc(50% - 60px) 14px}
-.stage{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));border-radius:0}.stage img{aspect-ratio:16/9}}
+}
 
 /* inner page head */
 .phead{position:relative;background:var(--gold);color:var(--maroon);overflow:hidden;padding:clamp(40px,6vw,76px) var(--pad)}

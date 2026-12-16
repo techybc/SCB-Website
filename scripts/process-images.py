@@ -15,7 +15,6 @@ OUT = os.path.join(ROOT, "public", "img")
 
 # slug -> source file (relative to photos dir)
 PHOTOS = {
-    "team-photo": "IMG_5576.JPG",        # home hero, squad page
     "celebration": "IMG_5561.JPG",       # gallery
     "keeper-dive": "IMG_5830.JPG",       # gallery
     "keeper-save": "edited/gyjf (28 of 43).jpg",
