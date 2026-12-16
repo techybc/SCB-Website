@@ -1,5 +1,5 @@
 {
-  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Slots left empty show as placeholders. Optional logoBg (CSS colour/gradient) for logos made for a dark background.",
+  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Empty slots and tiers are hidden. Optional logoBg (CSS colour/gradient) for logos made for a dark background.",
   "tiers": [
     {
       "name": "Title sponsor",

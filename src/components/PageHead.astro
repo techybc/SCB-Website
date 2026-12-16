@@ -1,20 +1,18 @@
 ---
 import Stripes from './Stripes.astro';
 import Pic from './Pic.astro';
-import Ph from './Ph.astro';
-interface Props { kicker: string; title: string; lead?: string; img?: string; alt?: string; pos?: string; ph?: string }
-const { kicker, title, lead, img, alt = '', pos, ph } = Astro.props;
+interface Props { kicker: string; title: string; lead?: string; img?: string; alt?: string; pos?: string }
+const { kicker, title, lead, img, alt = '', pos } = Astro.props;
 ---
 <section class="phead">
   <Stripes both={false} />
-  <div class:list={['wrap', { solo: !img && !ph }]}>
+  <div class:list={['wrap', { solo: !img }]}>
     <div>
       <p class="k">{kicker}</p>
       <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
       <slot />
     </div>
-    {ph && <figure><Ph label={ph} /></figure>}
     {img && <figure><Pic img={img} alt={alt} eager sizes="(max-width: 820px) 100vw, 45vw" pos={pos} /></figure>}
   </div>
 </section>

@@ -17,7 +17,6 @@ OUT = os.path.join(ROOT, "public", "img")
 PHOTOS = {
     "team-photo": "IMG_5576.JPG",        # home hero, squad page
     "celebration": "IMG_5561.JPG",       # gallery
-    "kit": "IMG_5516.JPG",               # sponsors page (A2Z on the shirt), partnership story
     "keeper-dive": "IMG_5830.JPG",       # gallery
     "keeper-save": "edited/gyjf (28 of 43).jpg",
     "coach-touchline": "edited/gyjf (10 of 43).jpg",

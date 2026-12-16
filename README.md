@@ -15,8 +15,6 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | Page | File |
 |---|---|
 | Home | `src/pages/index.astro` |
-| News list and articles | `src/pages/news/` |
-| Squad | `src/pages/squad.astro` |
 | Club (story, honours, vision, training ground, gallery) | `src/pages/club.astro` |
 | Trials (registration form) | `src/pages/trials.astro` |
 | Sponsors (partner wall + Partner with SCB enquiry form) | `src/pages/sponsors.astro` |
@@ -26,8 +24,6 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 
 | What | Where |
 |---|---|
-| News story | Add a `.md` file to `src/content/news/` (copy an existing one). Set `date:` and remove `sample: true` for real stories. |
-| Squad and staff | `src/data/squad.json` (add `name`, `number`, `photo`) and set `"placeholder": false` |
 | Sponsors | `src/data/sponsors.json` (fill `name`, `logo`, `description`, `url` per slot) |
 | Honours timeline | `src/data/honours.json` |
 | Contact details, emails, addresses | `src/data/site.json` |
@@ -57,11 +53,11 @@ Both forms validate in the browser, then open a pre-filled email (`mailto:`):
 
 **v2:** replace `mailto` with a real backend that emails submissions with the photo attached (see `src/lib/forms.ts`). A honeypot field is already in place.
 
-## Still placeholder (needs content from the club)
+## Waiting on content from the club
 
-- Squad list, player profiles, staff and approved headshots
-- Fixtures, results, home ground name
-- Real news stories (the four in `src/content/news/` are marked `sample: true`)
+The News, Squad and Fixtures pages were removed until the club has real content for them (stories, squad list and photos, fixtures and results). The site has no image placeholders.
+
+- Home ground name
 - A high-res Kauvery Hospital logo (current one is from kauveryhospital.com, 148 px); the club should approve the sponsor descriptions (written from each company's website)
 - Social media handles
 

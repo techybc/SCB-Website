@@ -4,7 +4,6 @@ import PageHead from '../components/PageHead.astro';
 import Timeline from '../components/Timeline.astro';
 import Vision from '../components/Vision.astro';
 import Gallery from '../components/Gallery.astro';
-import Ph from '../components/Ph.astro';
 import site from '../data/site.json';
 ---
 <Base title="The club" description="Sporting Club Bengaluru: a professional football club from Bengaluru, Karnataka. Our story, honours and vision.">
@@ -31,14 +30,13 @@ import site from '../data/site.json';
     <Vision />
   </div></section>
 
-  <section class="band soft" id="training"><div class="wrap club">
+  <section class="band soft" id="training"><div class="wrap">
     <div>
       <p class="k">Training ground</p>
       <h2>HAL Sports Club</h2>
       <p>{site.training.address}</p>
       <a class="more" href={site.training.maps} target="_blank" rel="noopener">Open in Maps</a>
     </div>
-    <Ph label="the first team training at HAL Sports Club" class="tg" />
   </div></section>
 
   <section class="band" id="gallery"><div class="wrap">
@@ -46,4 +44,3 @@ import site from '../data/site.json';
     <Gallery />
   </div></section>
 </Base>
-<style>.tg{border-radius:14px;aspect-ratio:4/3}</style>
