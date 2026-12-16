@@ -203,6 +203,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:15px;margi
 .guardian{display:grid;gap:16px;padding:16px;border-radius:12px;background:var(--soft);border-left:4px solid var(--gold)}.guardian[hidden]{display:none}.guardian p{margin:0;font-size:15px;color:var(--mute)}
 form.f .fine{font-size:13px;color:var(--mute);margin:0}form.f .req{color:light-dark(#B0203A,#FF8A9E);font-weight:700;margin-left:3px}
 form.f .err{color:light-dark(#B0203A,#FF8A9E)}form.f .done p{color:var(--ink)}
+form.f .sent{display:none;border-radius:12px;padding:18px;background:var(--soft);outline:none}form.f .sent p{margin:0;color:var(--ink);font-size:16px}
+form.f.is-sent>:not(h3):not(.sent){display:none}form.f.is-sent .sent{display:block}
 @media(max-width:860px){.join>.wrap,.pw>.wrap{grid-template-columns:1fr}}
 @media(max-width:520px){.two,.checks{grid-template-columns:1fr}}
 

@@ -3,15 +3,18 @@ import site from '../data/site.json';
 import sp from '../data/sponsors.json';
 const to = site.emails.sponsorship;
 ---
-<form class="f" id="enquire" novalidate data-to={to} data-subj="Sponsorship enquiry" data-form>
+<form class="f" id="enquire" novalidate data-to={to} data-subj="Sponsorship enquiry" data-form data-api="/api/forms/sponsor">
   <h3>Sponsorship enquiry</h3>
   <div class="two"><label>Your name<input name="Name" autocomplete="name" required /></label><label>Company<input name="Company" autocomplete="organization" required /></label></div>
   <div class="two"><label>Email address<input type="email" name="Email" autocomplete="email" required /></label><label><span>Phone <i>(optional)</i></span><input type="tel" name="Phone" autocomplete="tel" /></label></div>
   <fieldset><legend>Interested in</legend><div class="checks">{sp.opportunities.map(o => <label><input type="checkbox" name="Interested in" value={o.name} />{o.name}</label>)}</div></fieldset>
   <label><span>Tell us about your goals <i>(optional)</i></span><textarea name="Message"></textarea></label>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
   <p class="err" role="alert"></p>
   <button class="btn dark" type="submit">Send enquiry</button>
+  <div class="sent" role="status" tabindex="-1"><p><b>Enquiry sent.</b> Thank you. The club will be in touch soon.</p></div>
   <div class="done" role="status"><p><b>Your email is ready.</b> We opened a message to {to} with your enquiry. Press send to reach the club.</p><p>No email app opened? Copy your enquiry and email it to {to}.</p><button class="btn line" type="button" data-copy>Copy enquiry</button></div>
 </form>
+{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>import { initForm } from '../lib/forms'; document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(f => { if (!f.dataset.ready) { f.dataset.ready = '1'; initForm(f); } });</script>

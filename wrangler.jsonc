@@ -1,10 +1,23 @@
-// Cloudflare deploy config: publish the static Astro build in dist/ (no server code).
+// Cloudflare deploy config for scblr.com.
+// Static site: the Astro build in dist/. The Worker in worker/index.ts only runs for /api/* (the forms).
+// Secrets (set in the dashboard: Workers & Pages > scb-website > Settings > Variables and Secrets):
+//   RESEND_API_KEY    required for the forms to send email directly (until set, forms fall back to mailto)
+//   TURNSTILE_SECRET  optional, turns on the Turnstile spam check (also set turnstileSiteKey in src/data/site.json)
 {
   "name": "scb-website",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MAIL_FROM": "SCB Website <website@scblr.com>",
+    "TRIALS_TO": "operations@scblr.com",
+    "SPONSOR_TO": "sanjiv@scblr.com"
+  },
+  "observability": { "enabled": true }
 }

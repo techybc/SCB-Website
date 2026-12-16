@@ -45,13 +45,24 @@ To add a photo, add a line to `PHOTOS` in the script and re-run it. The script a
 
 Tokens, type and components follow the build brief (section 3): gold `#E8C52A`, maroon `#80173E`, deep `#3A0A1C`, sky `#ADC0E8`; Archivo ultra-condensed for headings; tiger-stripe motif; light and dark mode. Everything is in `src/styles/global.css`.
 
-## Forms (v1)
+## Forms
 
-Both forms validate in the browser, then open a pre-filled email (`mailto:`):
-- Trial registration → operations@scblr.com. Shows parent/guardian fields when the applicant is under 18.
-- Sponsorship enquiry → sanjiv@scblr.com.
+Both forms validate in the browser, then send through the site's Cloudflare Worker (`worker/index.ts`), which checks them again and emails them with [Resend](https://resend.com):
+- Trial registration (`/api/forms/trial`) → operations@scblr.com, with the playing photo attached (images only, up to 10 MB). Parent/guardian fields are required when the applicant is under 18.
+- Sponsorship enquiry (`/api/forms/sponsor`) → sanjiv@scblr.com.
 
-**v2:** replace `mailto` with a real backend that emails submissions with the photo attached (see `src/lib/forms.ts`). A honeypot field is already in place.
+Replying to one of these emails answers the person who filled in the form. Recipients and the sender address are set in `wrangler.jsonc` (`vars`).
+
+**Fallback:** if the Worker can't send (no `RESEND_API_KEY` yet, network or server error), the form opens a pre-filled email to the same inbox in the visitor's own mail app, as before.
+
+**Setup (once):**
+1. Create a Resend account, add the domain `scblr.com`, and add the DNS records Resend shows in Cloudflare (they use `send.scblr.com` and `resend._domainkey`, so Google Workspace email is not affected). Wait until Resend shows the domain as verified.
+2. Create a Resend API key (sending access).
+3. In Cloudflare: Workers & Pages → scb-website → Settings → Variables and Secrets → add a **Secret** named `RESEND_API_KEY` with that key.
+
+**Spam check (optional):** create a Turnstile widget for scblr.com in Cloudflare, put its site key in `turnstileSiteKey` in `src/data/site.json`, and add its secret key as the secret `TURNSTILE_SECRET`. A hidden honeypot field is always on.
+
+**Testing locally:** `npm run build`, then `npx wrangler dev`. Without a key the API answers 503 and the forms fall back to email.
 
 ## Waiting on content from the club
 
