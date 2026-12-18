@@ -289,3 +289,10 @@ a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decorati
 .empty h2{margin:0 0 10px}.empty p{color:var(--mute);font-size:17px;margin:0 0 22px}
 @media(max-width:600px){.soon-motto{letter-spacing:.1em;font-size:14px;text-wrap:balance}}
 .soon-in{padding:clamp(32px,6vh,96px) 0}
+.strip .logo.real{height:auto;min-height:112px;padding:14px 10px}
+.strip .logo.real span{grid-template-rows:64px minmax(2.5em,auto);align-content:center}
+.strip .logo.real small{line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center}
+@media(max-width:640px){.strip .logo.real small{font-size:11px;letter-spacing:.06em}}
+@media(max-width:640px){.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2;padding:10px 20px}}
+.fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fine a:hover{color:var(--gold)}
+@media(max-width:640px){.fine{flex-wrap:wrap;gap:6px 16px}}

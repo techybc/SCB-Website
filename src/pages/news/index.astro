@@ -16,7 +16,7 @@ const insta = site.social.find(s => s.id === 'instagram' && s.url);
       : <div class="empty">
           <h2>Latest news</h2>
           <p>News from the club will be posted here. For match-day updates and behind-the-scenes, follow SCB on social media.</p>
-          {insta ? <a class="btn dark" href={insta.url} target="_blank" rel="noopener">Follow {insta.handle} on Instagram</a> : <Social labels />}
+          {insta ? <a class="btn dark" href={insta.url} target="_blank" rel="noopener">Follow us on Instagram</a> : <Social labels />}
         </div>}
   </div></section>
 </Base>
