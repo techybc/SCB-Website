@@ -24,5 +24,10 @@
     "maps": "https://www.google.com/maps/search/?api=1&query=HAL%20Sports%20Club%2C%20Vimanapura%2C%20Bengaluru%20560017",
     "embed": "https://maps.google.com/maps?q=HAL%20Sports%20Club%2C%20Vimanapura%2C%20Bengaluru%20560017&z=15&output=embed"
   },
-  "social": []
+  "social": [
+    { "id": "instagram", "name": "Instagram", "handle": "@sportingclubblr", "url": "https://www.instagram.com/sportingclubblr/" },
+    { "id": "facebook", "name": "Facebook", "handle": "", "url": "" },
+    { "id": "youtube", "name": "YouTube", "handle": "", "url": "" },
+    { "id": "x", "name": "X", "handle": "", "url": "" }
+  ]
 }

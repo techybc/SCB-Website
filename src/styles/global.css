@@ -242,11 +242,50 @@ footer.site .fine{max-width:1240px;margin:36px auto 0;padding-top:18px;border-to
 @media(prefers-reduced-motion:reduce){.stripes{animation:none}html{scroll-behavior:auto}.pic img{transition:none}a:hover .pic img{transform:none}}
 a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decoration:none;color:var(--ink)}.logo.real span{display:grid;text-align:center;line-height:1.2}.logo.real small{font-size:12px;color:var(--mute);font-weight:600}
 .logo.word{font:900 34px/1 var(--f);font-stretch:62%;color:var(--maroon);background:var(--soft)}
-.title .logo.word{font-size:64px}.strip .logo img{max-height:56px}
-.logo{overflow:hidden}.logo img{max-height:64px;max-width:100%;width:auto;height:auto;object-fit:contain}.logo:has(img){background:#fff}
-.title .logo img{max-height:130px}.small .logo img{max-height:44px}
-.strip .logo{height:104px}.strip .logo.real span{justify-items:center;gap:6px}.strip .logo img{max-height:56px}
-.logo.dark small{color:#E6DAF5}.logo.dark img{max-height:52px}
+.title .logo.word{font-size:64px}
+/* Partner logos: one base height per context (--lh), scaled per logo by its shape (--k, see src/lib/logos.ts) */
+.logo{overflow:hidden;--lh:62px}.logo:has(img){background:#fff}
+.logo img{height:calc(var(--lh) * var(--k, 1));max-height:100%;max-width:86%;width:auto;object-fit:contain}
+.title .logo{--lh:140px}.major .logo{height:120px;--lh:86px}.small .logo{--lh:40px}
+.strip .logo{height:112px;--lh:60px}.strip .logo.real span{justify-items:center;align-items:center;grid-template-rows:64px auto;gap:8px;width:100%}
+.logo.dark small{color:#E6DAF5}
+/* Tier names in capitals */
+.tier h3,.tier-h,.strip .logo.real small{text-transform:uppercase;letter-spacing:.08em}
+
+
+
+
 /* equal-height partner cards, links aligned at the bottom */
 .major .slots{align-items:stretch}.major .slots>div{display:grid;grid-template-rows:auto 1fr}
 .major .slot{grid-template-rows:auto auto 1fr auto;height:100%}
+
+/* social links */
+.social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.social a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}
+.social svg{width:20px;height:20px;flex:none}
+.util .util-social{display:inline-flex;gap:12px;margin-left:16px;vertical-align:middle}.util .util-social svg{width:16px;height:16px}
+.foot-social{margin-top:14px}.foot-social a{width:40px;height:40px;justify-content:center;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.foot-social a:hover{color:var(--deep);background:var(--gold);border-color:var(--gold)}
+.social.labels{display:grid;gap:12px}.social.labels a{color:var(--maroon)}.social.labels a:hover span{text-decoration:underline}
+.social.labels span{display:grid;line-height:1.25}.social.labels small{color:var(--mute);font-weight:500}
+
+/* academy: coming soon */
+.soon{position:relative;overflow:hidden;background:var(--deep);color:#fff;padding:0 var(--pad);text-align:center}
+.soon .stripes{fill:var(--maroon)}
+.soon-in{position:relative;max-width:1200px;margin:0 auto;min-height:calc(100svh - 104px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(48px,8vh,96px) 0}
+.soon-crest{width:clamp(84px,9vw,118px);height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.45));margin-bottom:18px}
+.soon .k{color:var(--sky);letter-spacing:.12em;text-transform:uppercase}
+.soon h1{font:900 clamp(60px,11vw,168px)/.86 var(--f);font-stretch:62%;text-transform:uppercase;color:var(--gold);margin:6px 0 20px;letter-spacing:-.01em;text-wrap:balance}
+.soon-lead{font:800 clamp(24px,3.2vw,40px)/1.1 var(--f);font-stretch:75%;text-transform:uppercase;margin:0 0 10px;color:#fff}
+.soon-sub{font-size:clamp(17px,1.6vw,20px);color:#F0D9E2;margin:0 0 28px}
+.soon-motto{font:800 clamp(15px,1.4vw,18px)/1.3 var(--f);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 34px;padding:12px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+
+/* news: story without a photo, and the empty state */
+.story .art{aspect-ratio:16/10;border-radius:10px;background:var(--maroon);display:grid;place-items:center;overflow:hidden;position:relative}
+.story .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 26px,rgba(58,10,28,.35) 26px 40px)}
+.story .art img{position:relative;width:26%;height:auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.ngrid .pic img{width:100%;height:100%;object-fit:cover}
+.empty{max-width:680px;padding:clamp(28px,4vw,48px);border-radius:var(--r);background:var(--soft)}
+.empty h2{margin:0 0 10px}.empty p{color:var(--mute);font-size:17px;margin:0 0 22px}
+@media(max-width:600px){.soon-motto{letter-spacing:.1em;font-size:14px;text-wrap:balance}}
+.soon-in{padding:clamp(32px,6vh,96px) 0}

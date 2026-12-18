@@ -1,5 +1,5 @@
 {
-  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Empty slots and tiers are hidden. Optional logoBg (CSS colour/gradient) for logos made for a dark background.",
+  "_readme": "Fill name, logo (path under /img/partners/), description and url for each partner. Empty slots and tiers are hidden. Optional logoAspect (width / height of the logo artwork, used to give every logo the same visual size) and optional logoScale (fine-tune one logo, e.g. 0.9 or 1.1). Optional logoBg (CSS colour/gradient) for logos made for a dark background.",
   "tiers": [
     {
       "name": "Title sponsor",
@@ -10,6 +10,8 @@
           "short": "A2Z Logistics",
           "description": "An international freight forwarder in business since 1960, handling ocean, air and road freight, customs clearance and warehousing for companies shipping to and from India. A2Z is an IATA-certified air cargo agent and SCB's title sponsor, on the front of the match kit.",
           "logo": "/img/partners/a2z-logistics.svg",
+          "logoAspect": 1.28,
+          "logoScale": 1.12,
           "url": "https://www.a2zlogistics.com/"
         }
       ]
@@ -23,6 +25,7 @@
           "short": "Gammen",
           "description": "An Indian sports and entertainment company, founded in 2025, that stages large-scale sporting events, runs youth football development programmes for players aged 7 to 17, and produces sports broadcasts and community events.",
           "logo": "/img/partners/gammen.webp",
+          "logoAspect": 7.54,
           "url": "https://gammensports.com/",
           "logoBg": "linear-gradient(180deg,#44039b,#3a0286)"
         }
@@ -37,6 +40,8 @@
           "short": "MS Sportswear",
           "description": "A manufacturer of performance athletic clothing for running, team sports and training. As official kit partner, MS makes the SCB kit.",
           "logo": "/img/partners/ms-sportswear-white.svg",
+          "logoAspect": 1.96,
+          "logoScale": 0.82,
           "logoBg": "#000",
           "url": "https://www.mssportswear.in/"
         }
@@ -50,7 +55,8 @@
           "name": "Kauvery Hospital",
           "short": "Kauvery Hospital",
           "description": "A multispeciality hospital group with hospitals across Tamil Nadu and in Bengaluru, at Electronic City and Marathahalli. Kauvery is SCB's medical partner.",
-          "logo": "/img/partners/kauvery-hospital.png",
+          "logo": "/img/partners/kauvery-hospital.webp",
+          "logoAspect": 1.44,
           "url": "https://www.kauveryhospital.com"
         }
       ]

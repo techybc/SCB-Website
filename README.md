@@ -15,6 +15,8 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | Page | File |
 |---|---|
 | Home | `src/pages/index.astro` |
+| News (list + one page per story) | `src/pages/news/` |
+| Academy (coming soon) | `src/pages/academy.astro` |
 | Club (story, honours, vision, training ground, gallery) | `src/pages/club.astro` |
 | Trials (registration form) | `src/pages/trials.astro` |
 | Sponsors (partner wall + Partner with SCB enquiry form) | `src/pages/sponsors.astro` |
@@ -28,8 +30,14 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | Honours timeline | `src/data/honours.json` |
 | Contact details, emails, addresses | `src/data/site.json` |
 | Gallery | `src/data/gallery.json` |
+| News stories | one markdown file per story in `src/content/news/` (see `README.md.txt` there) |
+| Social accounts | `social` in `src/data/site.json`: an account shows in the top bar, footer and contact page once its `url` is filled |
 
 The JSON and markdown files map directly onto a headless CMS (Decap, Sanity, etc.) in a later version.
+
+## Sponsor logos
+
+Logos are sized to look equally heavy, not to the same box. Each partner in `sponsors.json` has `logoAspect` (the logo's width ÷ height) and an optional `logoScale` nudge (1 = default). When you replace a logo, update its `logoAspect`.
 
 ## Photos
 
@@ -66,11 +74,12 @@ Replying to one of these emails answers the person who filled in the form. Recip
 
 ## Waiting on content from the club
 
-The News, Squad and Fixtures pages were removed until the club has real content for them (stories, squad list and photos, fixtures and results). The site has no image placeholders.
+The Squad and Fixtures pages were removed until the club has real content for them. The News page is live but empty until the club sends stories; the home page shows a Latest news section automatically once a story exists. The site has no image placeholders.
 
 - Home ground name
-- A high-res Kauvery Hospital logo (current one is from kauveryhospital.com, 148 px); the club should approve the sponsor descriptions (written from each company's website)
-- Social media handles
+- Facebook, YouTube and X links (Instagram is live)
+- First news stories
+- Club approval of the sponsor descriptions (written from each company's website)
 
 ## To confirm with the club
 

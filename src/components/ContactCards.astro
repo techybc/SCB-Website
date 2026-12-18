@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import Social from './Social.astro';
 ---
 <div class="cgrid">
   <div class="c"><h3>{site.office.label}</h3><p>{site.office.address}</p><a href={site.office.maps} target="_blank" rel="noopener">Open in Maps</a></div>
@@ -9,4 +10,5 @@ import site from '../data/site.json';
     <p>Operations and trials<br /><a href={`mailto:${site.emails.operations}`}>{site.emails.operations}</a></p>
     <p>Phone <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a><br />WhatsApp <a href={site.whatsapp}>Message us</a></p>
   </div>
+  {site.social.some(s => s.url) && <div class="c"><h3>Follow the club</h3><Social labels /></div>}
 </div>
