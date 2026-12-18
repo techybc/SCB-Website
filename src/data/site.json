@@ -26,8 +26,8 @@
   },
   "social": [
     { "id": "instagram", "name": "Instagram", "handle": "@sportingclubblr", "url": "https://www.instagram.com/sportingclubblr/" },
-    { "id": "facebook", "name": "Facebook", "handle": "", "url": "" },
+    { "id": "facebook", "name": "Facebook", "handle": "Sporting Club Bengaluru", "url": "https://www.facebook.com/p/Sporting-Club-Bengaluru-61552550594552/" },
     { "id": "youtube", "name": "YouTube", "handle": "", "url": "" },
-    { "id": "x", "name": "X", "handle": "", "url": "" }
+    { "id": "x", "name": "X", "handle": "@SCBengaluru", "url": "https://x.com/SCBengaluru" }
   ]
 }
