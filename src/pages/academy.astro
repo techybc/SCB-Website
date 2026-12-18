@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Stripes from '../components/Stripes.astro';
+import site from '../data/site.json';
+const insta = site.social.find(s => s.id === 'instagram' && s.url);
+---
+<Base title="Academy" description="The Sporting Club Bengaluru Academy is coming soon. Building the stars of tomorrow. One club. One dream. One future.">
+  <section class="soon">
+    <Stripes />
+    <div class="soon-in">
+      <img src="/img/crest.webp" alt="" width="560" height="665" class="soon-crest" />
+      <p class="k">SCB Academy</p>
+      <h1>Coming soon</h1>
+      <p class="soon-lead">Building the stars of tomorrow.</p>
+      <p class="soon-sub">A new journey in football begins soon!</p>
+      <p class="soon-motto">One club. One dream. One future.</p>
+      <div class="ctas">
+        {insta && <a class="btn gold" href={insta.url} target="_blank" rel="noopener">Follow {insta.handle} for updates</a>}
+        <a class="btn ghost" href="/contact">Contact the club</a>
+      </div>
+    </div>
+  </section>
+</Base>

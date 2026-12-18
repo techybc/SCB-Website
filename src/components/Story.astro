@@ -1,0 +1,19 @@
+---
+import Pic from './Pic.astro';
+import { fmtDate } from '../lib/img';
+interface Props { entry: any; lead?: boolean }
+const { entry, lead = false } = Astro.props;
+const d = entry.data;
+const slugImg = d.image && !d.image.startsWith('/');
+---
+<a class:list={['story', { lead }]} href={`/news/${entry.id}/`}>
+  {slugImg ? <Pic img={d.image} alt={d.imageAlt ?? ''} sizes={lead ? '(max-width: 820px) 100vw, 60vw' : '(max-width: 640px) 100vw, 33vw'} />
+    : d.image ? <div class="pic"><img src={d.image} alt={d.imageAlt ?? ''} loading="lazy" /></div>
+    : <div class="art" aria-hidden="true"><img src="/img/crest-160.webp" alt="" loading="lazy" /></div>}
+  <div>
+    <p class="k">{d.category}</p>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+  </div>
+</a>

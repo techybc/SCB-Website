@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Story from '../../components/Story.astro';
+import { render } from 'astro:content';
+import { fmtDate } from '../../lib/img';
+import { getNews } from '../../lib/news';
+export async function getStaticPaths() {
+  return (await getNews()).map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const slugImg = d.image && !d.image.startsWith('/');
+const more = (await getNews()).filter(e => e.id !== entry.id).slice(0, 3);
+const ogImage = d.image ? (slugImg ? `/img/${d.image}-1200.webp` : d.image) : undefined;
+---
+<Base title={d.title} description={d.summary} image={ogImage}>
+  <article class="band"><div class="article">
+    <a class="back" href="/news/">All news</a>
+    <p class="k">{d.category}</p>
+    <h1 style="font-size:clamp(40px,6vw,72px);line-height:.95">{d.title}</h1>
+    <p class="note" style="margin:0 0 20px"><time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></p>
+    {slugImg ? <Pic img={d.image} alt={d.imageAlt ?? ''} eager sizes="(max-width: 800px) 100vw, 760px" />
+      : d.image && <div class="pic"><img src={d.image} alt={d.imageAlt ?? ''} /></div>}
+    <div class="body"><Content /></div>
+  </div></article>
+  {more.length > 0 && <section class="band soft"><div class="wrap">
+    <div class="head-row"><h2>More news</h2><a class="more" href="/news/">All news</a></div>
+    <div class="ngrid">{more.map(e => <Story entry={e} />)}</div>
+  </div></section>}
+</Base>

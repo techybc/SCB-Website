@@ -1,0 +1,17 @@
+---
+// Social links from src/data/site.json ("social"). Accounts without a url are not shown.
+import site from '../data/site.json';
+interface Props { class?: string; labels?: boolean }
+const { class: cls = '', labels = false } = Astro.props;
+const links = site.social.filter(s => s.url);
+---
+{links.length > 0 && (
+  <ul class:list={['social', cls, { labels }]}>
+    {links.map(s => (
+      <li><a href={s.url} target="_blank" rel="noopener" aria-label={`${site.short} on ${s.name}`}>
+        <svg aria-hidden="true" width="20" height="20"><use href={`#i-${s.id}`} /></svg>
+        {labels && <span>{s.name}{s.handle && <small>{s.handle}</small>}</span>}
+      </a></li>
+    ))}
+  </ul>
+)}

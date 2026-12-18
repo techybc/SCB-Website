@@ -3,9 +3,13 @@ import Base from '../layouts/Base.astro';
 import Stripes from '../components/Stripes.astro';
 import Timeline from '../components/Timeline.astro';
 import sp from '../data/sponsors.json';
+import { logoStyle } from '../lib/logos';
+import Story from '../components/Story.astro';
+import { getNews } from '../lib/news';
 
+const news = (await getNews()).slice(0, 3);
 const sponsorTiers = sp.tiers.filter(t => t.size !== 'small' && t.slots.some(s => 'name' in s));
-type Slot = { name?: string; short?: string; logo?: string; logoBg?: string };
+type Slot = { name?: string; short?: string; logo?: string; logoAspect?: number; logoScale?: number; logoBg?: string };
 ---
 <Base description="Sporting Club Bengaluru (SCB) is Bengaluru's professional football club. I-League 2 champions 2023–24. Player trials and partnerships. #WeAreSCB">
   <section class="hero">
@@ -17,6 +21,11 @@ type Slot = { name?: string; short?: string; logo?: string; logoBg?: string };
       <p class="tag">#WeAreSCB</p>
     </div>
   </section>
+
+  {news.length > 0 && <section class="band" id="news"><div class="wrap">
+    <div class="head-row"><h2>Latest news</h2><a class="more" href="/news/">All news</a></div>
+    <div class="ngrid">{news.map(e => <Story entry={e} />)}</div>
+  </div></section>}
 
   <section class="band honours"><div class="wrap">
     <div class="head-row"><h2>From the BDFA to the I-League</h2><a class="more" href="/club">Our story</a></div>
@@ -37,7 +46,7 @@ type Slot = { name?: string; short?: string; logo?: string; logoBg?: string };
     <div class="head-row"><h2>Our partners</h2><a class="more" href="/sponsors">All partners</a></div>
     <p class="intro">The businesses that back Sporting Club Bengaluru on and off the pitch.</p>
     <div class="strip">{sponsorTiers.map(t => { const s = (t.slots[0] ?? {}) as Slot; return s.name
-      ? <a class:list={['logo real', { dark: s.logoBg }]} style={s.logoBg ? `background:${s.logoBg}` : undefined} href="/sponsors"><span>{s.logo ? <img src={s.logo} alt={s.name} /> : <b>{s.short ?? s.name}</b>}<small>{t.name}</small></span></a>
+      ? <a class:list={['logo real', { dark: s.logoBg }]} style={s.logoBg ? `background:${s.logoBg}` : undefined} href="/sponsors"><span>{s.logo ? <img src={s.logo} alt={s.name} style={logoStyle(s)} /> : <b>{s.short ?? s.name}</b>}<small>{t.name}</small></span></a>
       : <div class="logo">{t.name}</div>; })}</div>
     <div class="ctas" style="justify-content:flex-start;margin-top:28px"><a class="btn dark" href="/sponsors#partner-with-scb">Partner with SCB</a></div>
   </div></section>
