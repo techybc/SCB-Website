@@ -294,3 +294,5 @@ a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decorati
 .strip .logo.real small{line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center}
 @media(max-width:640px){.strip .logo.real small{font-size:11px;letter-spacing:.06em}}
 @media(max-width:640px){.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2;padding:10px 20px}}
+.fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fine a:hover{color:var(--gold)}
+@media(max-width:640px){.fine{flex-wrap:wrap;gap:6px 16px}}
