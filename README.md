@@ -77,7 +77,7 @@ Replying to one of these emails answers the person who filled in the form. Recip
 The Squad and Fixtures pages were removed until the club has real content for them. The News page is live but empty until the club sends stories; the home page shows a Latest news section automatically once a story exists. The site has no image placeholders.
 
 - Home ground name
-- YouTube link (Instagram, Facebook and X are live)
+- New Facebook, YouTube and X links (Instagram is live)
 - First news stories
 - Club approval of the sponsor descriptions (written from each company's website)
 
