@@ -84,9 +84,9 @@ const ld = {
   <img src="/img/crest-160.webp" alt="Sporting Club Bengaluru crest" width="80" height="95" loading="lazy" />
   <div>
     <p class="big">We are SCB</p>
-    <p style="margin:0">Sporting Club Bengaluru, Karnataka. Follow {site.hashtag}</p>
+    <p style="margin:0">Sporting Club Bengaluru, Karnataka. {site.hashtag}</p>
     <p class="contact"><a href={`mailto:${site.emails.operations}`}>{site.emails.operations}</a> · <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
-    <Social class="foot-social" />
+    {site.social.some((s) => s.url) && <div class="foot-follow"><span>Follow us</span><Social class="foot-social" /></div>}
   </div>
   <nav aria-label="Footer">{nav.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
 </div><div class="fine"><span>© {new Date().getFullYear()} {site.name}</span><span>Competition website: <a href="https://www.i-league.org/" target="_blank" rel="noopener">I-League (i-league.org)</a></span></div></footer>
