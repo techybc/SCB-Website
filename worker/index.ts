@@ -15,14 +15,17 @@ interface Env {
   MAIL_API_URL?: string;     // override for local testing only
 }
 
+type FileDef = { field: string; label: string; required: boolean; kind: 'image' | 'document'; missing?: string };
+
 type FormDef = {
   to: keyof Env;
+  toFallback?: keyof Env;
   subject: string;
   nameField: string;
   replyField: string;
   required: string[];
-  file?: { field: string; required: boolean };
-  minorFields?: string[]; // required when "Date of birth" makes the applicant under 18
+  files?: FileDef[];
+  minorFields?: string[]; // required when the applicant is under 18 (from "Date of birth" or "Age group")
 };
 
 const FORMS: Record<string, FormDef> = {
@@ -32,7 +35,10 @@ const FORMS: Record<string, FormDef> = {
     nameField: 'Full name',
     replyField: 'Email address',
     required: ['Full name', 'Date of birth', 'Preferred position', 'Current club or academy', 'Football experience', 'Contact number', 'Email address'],
-    file: { field: 'Photo', required: true },
+    files: [
+      { field: 'Photo', label: 'photo', required: true, kind: 'image', missing: 'Please add a recent playing photo.' },
+      { field: 'Football CV', label: 'CV', required: false, kind: 'document' },
+    ],
     minorFields: ['Parent or guardian name', 'Parent or guardian phone', 'Guardian consent'],
   },
   sponsor: {
@@ -44,7 +50,10 @@ const FORMS: Record<string, FormDef> = {
   },
 };
 
-const MAX_PHOTO = 10 * 1024 * 1024; // 10 MB
+const ADULT_AGE_GROUP = '18 or over';
+
+const MAX_FILE = 10 * 1024 * 1024; // 10 MB per file
+const DOC_EXT = new Set(['pdf', 'doc', 'docx']); // CV / resume
 const MAX_TEXT = 5000;               // per field
 const IGNORE = new Set(['website', 'cf-turnstile-response']);
 
@@ -119,24 +128,28 @@ async function handleForm(kind: string, req: Request, env: Env): Promise<Respons
     if (age === null || age < 5 || age > 80) return json({ ok: false, error: 'Please check the date of birth.' }, 400);
     if (age < 18 && def.minorFields) missing.push(...def.minorFields.filter(k => !get(k)));
   }
+  const ageGroup = get('Age group');
+  if (ageGroup && ageGroup !== ADULT_AGE_GROUP && def.minorFields) missing.push(...def.minorFields.filter(k => !get(k)));
   if (missing.length) return json({ ok: false, error: `Please fill in: ${missing.join(', ')}.` }, 400);
   if (!isEmail(get(def.replyField))) return json({ ok: false, error: 'Please check the email address.' }, 400);
 
   const attachments: { filename: string; content: string }[] = [];
-  if (def.file) {
-    const f = fd.get(def.file.field);
+  const who = get(def.nameField).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40) || 'applicant';
+  for (const fdef of def.files ?? []) {
+    const f = fd.get(fdef.field);
     const ok = f && typeof f !== 'string' && f.size > 0;
-    if (!ok && def.file.required) return json({ ok: false, error: 'Please add a recent playing photo.' }, 400);
-    if (ok) {
-      const file = f as File;
-      if (!file.type.startsWith('image/')) return json({ ok: false, error: 'The photo must be an image file (JPG, PNG or similar).' }, 400);
-      if (file.size > MAX_PHOTO) return json({ ok: false, error: 'The photo is too large. Please use one under 10 MB.' }, 400);
-      const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-z0-9]/gi, '').slice(0, 5) || 'jpg';
-      const who = get(def.nameField).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 40) || 'applicant';
-      attachments.push({ filename: `${who}-photo.${ext}`, content: base64(await file.arrayBuffer()) });
-      const size = file.size < 1024 * 1024 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1024 / 1024).toFixed(1)} MB`;
-      rows.push(['Photo', `Attached (${file.name}, ${size})`]);
-    }
+    if (!ok && fdef.required) return json({ ok: false, error: fdef.missing ?? `Please add your ${fdef.label}.` }, 400);
+    if (!ok) continue;
+    const file = f as File;
+    const ext = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
+    if (fdef.kind === 'image' && !file.type.startsWith('image/'))
+      return json({ ok: false, error: `The ${fdef.label} must be an image file (JPG, PNG or similar).` }, 400);
+    if (fdef.kind === 'document' && !DOC_EXT.has(ext))
+      return json({ ok: false, error: `The ${fdef.label} must be a PDF or Word file (.pdf, .doc or .docx).` }, 400);
+    if (file.size > MAX_FILE) return json({ ok: false, error: `The ${fdef.label} is too large. Please use a file under 10 MB.` }, 400);
+    attachments.push({ filename: `${who}-${fdef.label.toLowerCase()}.${ext || 'jpg'}`, content: base64(await file.arrayBuffer()) });
+    const size = file.size < 1024 * 1024 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1024 / 1024).toFixed(1)} MB`;
+    rows.push([fdef.field, `Attached (${file.name}, ${size})`]);
   }
 
   const subject = `${def.subject}: ${get(def.nameField)}`.slice(0, 200);
@@ -153,7 +166,7 @@ async function handleForm(kind: string, req: Request, env: Env): Promise<Respons
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       from: env.MAIL_FROM,
-      to: [env[def.to] as string],
+      to: [(env[def.to] || (def.toFallback && env[def.toFallback])) as string],
       reply_to: get(def.replyField),
       subject, text, html,
       ...(attachments.length ? { attachments } : {}),

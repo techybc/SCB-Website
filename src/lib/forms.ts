@@ -11,19 +11,22 @@ export function initForm(f: HTMLFormElement) {
   const err = f.querySelector<HTMLElement>('.err')!, done = f.querySelector<HTMLElement>('.done')!;
   let text = '';
 
-  // Trial form: show parent/guardian fields when the applicant is under 18
+  // Show parent/guardian fields when the person is under 18:
+  // trial form from "Date of birth", fan club form from "Age group".
   const dob = f.querySelector<HTMLInputElement>('input[name="Date of birth"]');
+  const ageGroup = f.querySelector<HTMLSelectElement>('select[name="Age group"]');
   const guard = f.querySelector<HTMLElement>('.guardian');
-  if (dob && guard) {
+  if ((dob || ageGroup) && guard) {
     const check = () => {
-      const d = dob.valueAsDate; let minor = false;
-      if (d) { const t = new Date(); let a = t.getFullYear() - d.getFullYear(); const m = t.getMonth() - d.getMonth();
+      let minor = false;
+      if (dob?.valueAsDate) { const d = dob.valueAsDate, t = new Date(); let a = t.getFullYear() - d.getFullYear(); const m = t.getMonth() - d.getMonth();
         if (m < 0 || (m === 0 && t.getDate() < d.getDate())) a--; minor = a < 18; }
+      if (ageGroup?.value) minor = ageGroup.value !== ageGroup.dataset.adult;
       guard.hidden = !minor;
-      guard.querySelectorAll<HTMLInputElement>('input').forEach(i => { i.required = minor; i.disabled = !minor; });
+      guard.querySelectorAll<HTMLInputElement>('input').forEach(i => { i.required = !i.hasAttribute('data-optional') && minor; i.disabled = !minor; });
     };
-    dob.max = new Date().toISOString().slice(0, 10);
-    dob.addEventListener('change', check); check();
+    if (dob) { dob.max = new Date().toISOString().slice(0, 10); dob.addEventListener('change', check); }
+    ageGroup?.addEventListener('change', check); check();
   }
 
   f.addEventListener('input', e => (e.target as HTMLElement).removeAttribute('aria-invalid'));

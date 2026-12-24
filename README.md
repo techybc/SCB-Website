@@ -56,7 +56,7 @@ Tokens, type and components follow the build brief (section 3): gold `#E8C52A`, 
 ## Forms
 
 Both forms validate in the browser, then send through the site's Cloudflare Worker (`worker/index.ts`), which checks them again and emails them with [Resend](https://resend.com):
-- Trial registration (`/api/forms/trial`) → operations@scblr.com, with the playing photo attached (images only, up to 10 MB). Parent/guardian fields are required when the applicant is under 18.
+- Trial registration (`/api/forms/trial`) → operations@scblr.com, with the playing photo (images only) and the optional football CV (PDF or Word) attached, up to 10 MB each. Parent/guardian fields are required when the applicant is under 18.
 - Sponsorship enquiry (`/api/forms/sponsor`) → sanjiv@scblr.com.
 
 Replying to one of these emails answers the person who filled in the form. Recipients and the sender address are set in `wrangler.jsonc` (`vars`).

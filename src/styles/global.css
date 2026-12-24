@@ -297,3 +297,5 @@ a.logo.real,.logo.real{border-style:solid;border-color:var(--gold);text-decorati
 .fine a{color:inherit;text-decoration:underline;text-underline-offset:3px}.fine a:hover{color:var(--gold)}
 @media(max-width:640px){.fine{flex-wrap:wrap;gap:6px 16px}}
 .foot-follow{display:flex;align-items:center;gap:14px;margin-top:14px}.foot-follow>span{font-weight:700;color:#fff}.foot-follow .foot-social{margin-top:0}
+small.hint{font-weight:400;font-size:13px;color:var(--mute)}
+label{align-content:start}.two{align-items:start}

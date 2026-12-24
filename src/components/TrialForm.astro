@@ -26,6 +26,7 @@ const positions = ['Goalkeeper','Centre-back','Full-back','Defensive midfielder'
     <label><span>Email address<b class="req" aria-hidden="true">*</b></span><input type="email" name="Email address" autocomplete="email" required /></label>
   </div>
   <label><span>Recent playing photo<b class="req" aria-hidden="true">*</b></span><input type="file" name="Photo" accept="image/*" required /></label>
+  <label><span>Football CV or resume <i>(optional)</i></span><input type="file" name="Football CV" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" /><small class="hint">PDF or Word, up to 10 MB</small></label>
   <label><span>Match footage or highlights link <i>(optional)</i></span><input type="url" name="Highlights link" placeholder="YouTube or Google Drive link" /></label>
   <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
   {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
@@ -33,7 +34,7 @@ const positions = ['Goalkeeper','Centre-back','Full-back','Defensive midfielder'
   <button class="btn dark" type="submit">Send application</button>
   <p class="fine">Your details go only to the club's operations team and are used to assess your trial application.</p>
   <div class="sent" role="status" tabindex="-1"><p><b>Application sent.</b> Thank you. The club's operations team will review it and contact you on the phone number or email you gave.</p></div>
-  <div class="done" role="status"><p><b>Your email is ready.</b> We opened a message to {to} with your details. Attach your playing photo and press send.</p><p>No email app opened? Copy your details and email them to {to}.</p><button class="btn line" type="button" data-copy>Copy details</button></div>
+  <div class="done" role="status"><p><b>Your email is ready.</b> We opened a message to {to} with your details. Attach your playing photo (and your CV, if you have one) and press send.</p><p>No email app opened? Copy your details and email them to {to}.</p><button class="btn line" type="button" data-copy>Copy details</button></div>
 </form>
 {site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>import { initForm } from '../lib/forms'; document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(f => { if (!f.dataset.ready) { f.dataset.ready = '1'; initForm(f); } });</script>
