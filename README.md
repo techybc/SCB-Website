@@ -17,6 +17,7 @@ Deploy `dist/` to any static host (Netlify, Vercel, Cloudflare Pages). Build com
 | Home | `src/pages/index.astro` |
 | News (list + one page per story) | `src/pages/news/` |
 | Academy (coming soon) | `src/pages/academy.astro` |
+| Fan Club (free sign-up form) | `src/pages/fan-club.astro` |
 | Club (story, honours, vision, training ground, gallery) | `src/pages/club.astro` |
 | Trials (registration form) | `src/pages/trials.astro` |
 | Sponsors (partner wall + Partner with SCB enquiry form) | `src/pages/sponsors.astro` |

@@ -1,0 +1,40 @@
+---
+import site from '../data/site.json';
+const to = site.emails.operations;
+const adult = '18 or over';
+const ages = ['Under 10', '10 to 12', '13 to 17', adult];
+const interests = ['Match-day updates', 'Fan events', 'Meeting the players', 'Academy news', 'Trials news'];
+---
+<form class="f" id="join" novalidate data-to={to} data-subj="Fan club sign-up" data-form data-api="/api/forms/fan">
+  <h3>Join the fan club</h3>
+  <p class="fine">Free to join. Fields marked <b class="req">*</b> are required.</p>
+  <div class="two">
+    <label><span>Fan's name<b class="req" aria-hidden="true">*</b></span><input name="Fan name" autocomplete="name" required /></label>
+    <label><span>Age group<b class="req" aria-hidden="true">*</b></span><select name="Age group" data-adult={adult} required><option value="">Choose an age group</option>{ages.map(a => <option>{a}</option>)}</select></label>
+  </div>
+  <div class="guardian" hidden>
+    <p>Under 18? A parent or guardian needs to sign you up with you.</p>
+    <div class="two">
+      <label><span>Parent or guardian name<b class="req" aria-hidden="true">*</b></span><input name="Parent or guardian name" disabled /></label>
+      <label><span>Parent or guardian phone <i>(optional)</i></span><input type="tel" name="Parent or guardian phone" data-optional disabled /></label>
+    </div>
+    <label class="tick"><input type="checkbox" name="Guardian consent" disabled /><span>I'm the parent or guardian and I'm happy for my child to join the SCB Fan Club<b class="req" aria-hidden="true">*</b></span></label>
+  </div>
+  <div class="two">
+    <label><span>Email address<b class="req" aria-hidden="true">*</b></span><input type="email" name="Email address" autocomplete="email" required /><small class="hint">For under-18s, use a parent's email</small></label>
+    <label><span>Phone or WhatsApp <i>(optional)</i></span><input type="tel" name="Phone or WhatsApp" autocomplete="tel" /></label>
+  </div>
+  <label><span>Area of Bengaluru <i>(optional)</i></span><input name="Area" placeholder="For example, Koramangala" /></label>
+  <fieldset><legend>What would you like to hear about? <i>(optional)</i></legend>
+    <div class="checks">{interests.map(i => <label><input type="checkbox" name="Interests" value={i} />{i}</label>)}</div>
+  </fieldset>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
+  <p class="err" role="alert"></p>
+  <button class="btn dark" type="submit">Join the fan club</button>
+  <p class="fine">Your details go only to Sporting Club Bengaluru and are used to send you fan club news. Ask the club any time to remove them.</p>
+  <div class="sent" role="status" tabindex="-1"><p><b>Welcome to the SCB Fan Club!</b> Thank you for signing up. The club will be in touch with fan club news. #WeAreSCB</p></div>
+  <div class="done" role="status"><p><b>Your email is ready.</b> We opened a message to {to} with your details. Press send to finish signing up.</p><p>No email app opened? Copy your details and email them to {to}.</p><button class="btn line" type="button" data-copy>Copy details</button></div>
+</form>
+{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>import { initForm } from '../lib/forms'; document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(f => { if (!f.dataset.ready) { f.dataset.ready = '1'; initForm(f); } });</script>

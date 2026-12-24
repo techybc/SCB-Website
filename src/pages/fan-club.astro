@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import FanForm from '../components/FanForm.astro';
+import site from '../data/site.json';
+const insta = site.social.find(s => s.id === 'instagram' && s.url);
+---
+<Base title="Fan Club" description="Join the Sporting Club Bengaluru Fan Club. Free for supporters of every age, especially Bengaluru's young fans. #WeAreSCB">
+  <PageHead kicker="SCB Fan Club" title="Join the fan club" lead="Free to join, for supporters of every age, and especially Bengaluru's young fans. Cheer on your city's club. #WeAreSCB" img="celebration" alt="SCB players applaud the supporters after a match" pos="50% 40%">
+    <div class="ctas"><a class="btn dark" href="#join">Join for free</a>{insta && <a class="btn line" href={insta.url} target="_blank" rel="noopener">Follow {insta.handle}</a>}</div>
+  </PageHead>
+  <section class="band join"><div class="wrap">
+    <div>
+      <p class="k">Why join</p>
+      <h2>Be part of the SCB family</h2>
+      <p>Sign up and be among the first to hear what's happening at Sporting Club Bengaluru.</p>
+      <ul class="need">
+        <li>Club news and match-day updates</li>
+        <li>Fan events and meet-the-team days, as they're announced</li>
+        <li>News of the SCB Academy when it opens</li>
+        <li>Trial dates for young players</li>
+      </ul>
+      <p>Under 18? Sign up together with a parent or guardian.</p>
+    </div>
+    <FanForm />
+  </div></section>
+</Base>

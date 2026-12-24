@@ -9,7 +9,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   ['/news', 'News'], ['/club', 'Club'], ['/academy', 'Academy'],
-  ['/trials', 'Trials'], ['/sponsors', 'Sponsors'], ['/contact', 'Contact'],
+  ['/trials', 'Trials'], ['/fan-club', 'Fan Club'], ['/sponsors', 'Sponsors'], ['/contact', 'Contact'],
 ];
 const current = (href: string) => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
 const ld = {
